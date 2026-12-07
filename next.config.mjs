@@ -4,7 +4,8 @@ const nextConfig = {
   // Rendered in Node by app/cv.pdf/route.ts; bundling it breaks its font
   // and layout engines.
   serverExternalPackages: ["@react-pdf/renderer"],
-  // Stills moved to Gaffy Studios; the cinema shop folded into /shop.
+  // Stills moved to Gaffy Studios; the cinema shop folded into /shop; film
+  // pages are gone until there are films.
   async redirects() {
     return [
       {
@@ -13,6 +14,7 @@ const nextConfig = {
         permanent: false,
       },
       { source: "/cinema/shop", destination: "/shop", permanent: false },
+      { source: "/cinema/:slug", destination: "/cinema", permanent: false },
     ];
   },
 };

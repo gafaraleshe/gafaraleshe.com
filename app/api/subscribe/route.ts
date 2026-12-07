@@ -83,8 +83,8 @@ export async function POST(request: Request) {
       from,
       to: [email],
       subject: "You're on the list",
-      html: "<p>Thanks for subscribing — new LUTs, presets and drops from SHOTBYGAFAR will land in your inbox.</p>",
-      text: "Thanks for subscribing — new LUTs, presets and drops from SHOTBYGAFAR will land in your inbox.",
+      html: "<p>Thanks for subscribing — new wallpaper packs and drops will land in your inbox.</p>",
+      text: "Thanks for subscribing — new wallpaper packs and drops will land in your inbox.",
     });
   }
 
