@@ -2,7 +2,7 @@
 
 /*
  * The nav that sits on the grid above the home and links sheets: the GA
- * monogram, Cinema and Shop, and one outlined pill pointing at the other
+ * monogram, Cinema, Shop and Contact, and one outlined pill pointing at the other
  * page (Links from home, Portfolio from links).
  */
 
@@ -37,6 +37,9 @@ export function SiteNav({
         </a>
         <a href="/shop" className={ITEM}>
           Shop
+        </a>
+        <a href="/contact" className={`${ITEM} hidden sm:inline`}>
+          Contact
         </a>
         <a
           href={cta.href}

@@ -77,7 +77,7 @@ export default function NewsletterForm({
       <p className={t.label}>Newsletter:</p>
       <h2 className={t.title}>Get new drops first</h2>
       <p className={t.body}>
-        Join the list for new LUTs, presets and behind-the-scenes — no spam,
+        Join the list for new wallpaper drops and behind-the-scenes — no spam,
         unsubscribe any time.
       </p>
 
