@@ -2,7 +2,7 @@
 
 /*
  * Cinema chrome — the black, film-portfolio header and footer shared by
- * /cinema, its film pages, the photography page and the cinema shop. Big condensed wordmark on the left, plain
+ * /cinema and its film pages. Big condensed wordmark on the left, plain
  * uppercase nav and social icons on the right; collapses to a full-screen
  * menu on small screens.
  */
@@ -20,8 +20,7 @@ const PATH_KEY = "gafar:path";
 
 const nav = [
   { href: "/cinema", label: "Work" },
-  { href: "/cinema/photography", label: "Photos" },
-  { href: "/cinema/shop", label: "Shop" },
+  { href: "https://gaffystudios.com/stills", label: "Stills ↗" },
   { href: "#contact", label: "Contact" },
   { href: "/", label: "Code ↗" },
 ];
@@ -72,7 +71,7 @@ export function CinemaHeader() {
 
   // Work covers the index and every film page; Photos and Shop are their
   // own sections.
-  const own = ["/cinema/photography", "/cinema/shop"];
+  const own: string[] = [];
   const isActive = (href: string) =>
     own.includes(href)
       ? pathname.startsWith(href)
@@ -182,10 +181,12 @@ export function CinemaFooter() {
           Book a shoot ↗
         </a>
         <a
-          href="/cinema/shop"
+          href="https://gaffystudios.com"
+          target="_blank"
+          rel="noreferrer"
           className="border border-white/30 px-5 py-2.5 font-cine text-[18px] uppercase tracking-wide text-white transition-colors hover:bg-white/10"
         >
-          LUTs &amp; presets
+          Gaffy Studios ↗
         </a>
       </div>
       <Socials className="mt-8 justify-center" />

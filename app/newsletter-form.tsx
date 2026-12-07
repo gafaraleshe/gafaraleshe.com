@@ -5,7 +5,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { subscribe } from "@/lib/newsletter";
 
 // "paper" is the filing card used on /shop; "cinema" the flat black version
-// for /cinema/shop, which ignores the site theme like the rest of /cinema.
+// for dark pages that ignore the site theme.
 const TONES = {
   paper: {
     section:

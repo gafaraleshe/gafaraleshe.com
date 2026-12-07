@@ -34,6 +34,7 @@ import {
   PHONE,
   PHONE_HREF,
   certifications,
+  earlierProjects,
   education,
   experience,
   projects,
@@ -81,33 +82,51 @@ const work: WorkItem[] = [
   {
     title: "Hermite Labs",
     description:
-      "Multi-product SaaS for creative businesses — web, API and desktop in one monorepo",
+      "Software for editors and creative studios — the hub for HermiteCut and HermiteFlow",
     href: "https://hermitelabs.com",
+    repo: "https://github.com/gafaraleshe/HermiteLabs",
     image: "/assets/work/hermitelabs.webp",
+  },
+  {
+    title: "HermiteCut",
+    description:
+      "Effects, motion, titles and sound inside DaVinci Resolve — macOS & Windows",
+    href: "https://cut.hermitelabs.com",
+    image: "/assets/work/hermitecut.webp",
   },
   {
     title: "HermiteFlow",
     description:
       "CRM and invoicing for photographers and studios, with UK VAT built in",
     href: "https://flow.hermitelabs.com",
+    repo: "https://github.com/gafaraleshe/HermiteFlow",
     image: "/assets/work/hermiteflow.webp",
+  },
+  {
+    title: "LinkVault",
+    description:
+      "Affiliate storefront for creators, with per-country geo-routed links",
+    href: "https://github.com/gafaraleshe/linkvault",
+    repo: "https://github.com/gafaraleshe/linkvault",
+    image: "/assets/work/linkvault.webp",
   },
   {
     title: "SHOTBYGAFAR",
     description: "Booking site for my photography and film studio",
     href: "https://shotbygafar.com",
+    repo: "https://github.com/gafaraleshe/shotbygafar",
     image: "/assets/work/shotbygafar.webp",
   },
   {
     title: "Gaffy Studios",
-    description: "The creative studio behind SHOTBYGAFAR — Next.js 15",
+    description: "The film studio — selected work, stills and contact",
     href: "https://gaffystudios.com",
     repo: "https://github.com/gafaraleshe/gaffystudios",
     image: "/assets/work/gaffystudios.webp",
   },
   {
     title: "gafaraleshe.com",
-    description: "This site — code, cinema and a shop under one roof",
+    description: "This site — CV, projects and GitHub activity",
     href: "https://gafaraleshe.com",
     repo: "https://github.com/gafaraleshe/gafaraleshe.com",
     image: "/assets/work/gafaraleshe.webp",
@@ -564,9 +583,14 @@ function HomeContent() {
               <a className="link" href="/cinema">
                 cinema
               </a>
-              , with my LUTs and presets in the{" "}
-              <a className="link" href="/cinema/shop">
-                shop
+              , and the film work lives at{" "}
+              <a
+                className="link"
+                href="https://gaffystudios.com"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Gaffy Studios
               </a>
               .
             </p>
@@ -654,6 +678,26 @@ function HomeContent() {
             }
           >
             <WorkGrid items={work} />
+            <ul className="mt-8 space-y-2 border-t border-ink/10 pt-5">
+              {earlierProjects.map(p => (
+                <li
+                  key={p.href}
+                  className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                >
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[14px] font-medium text-ink transition-colors hover:text-ink-muted"
+                  >
+                    {p.name} ↗
+                  </a>
+                  <span className="text-[13px] text-ink-muted sm:text-right">
+                    {p.detail}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </Section>
 
           {/* ── Education ── */}
