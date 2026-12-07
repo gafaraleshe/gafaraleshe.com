@@ -1,152 +1,69 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/motion";
-import { NewsletterPopup } from "@/components/NewsletterPopup";
-import PolarEmbed from "./polar-embed";
+import { isLive, products } from "@/lib/shop";
 import NewsletterForm from "../newsletter-form";
-import { isLive as live, products } from "@/lib/shop";
 
 export const metadata: Metadata = {
   title: "Shop — Gafar Aleshe",
-  description: "LUTs and Lightroom presets by Gafar Aleshe / SHOTBYGAFAR.",
+  description: "Wallpaper packs by Gafar Aleshe.",
 };
-
-const DOTTED = {
-  backgroundImage: "radial-gradient(var(--paper-dot) 1px, transparent 1px)",
-  backgroundSize: "16px 16px",
-} as const;
 
 export default function ShopPage() {
   return (
     <div className="min-h-screen px-4 py-6 sm:px-8 sm:py-8">
-      {/* Top bar */}
-      <header className="mx-auto mb-8 flex max-w-3xl items-center justify-between sm:mb-10">
+      <header className="mx-auto mb-12 flex max-w-2xl items-center justify-between">
         <a
           href="/"
           className="font-mono text-sm font-semibold uppercase tracking-[0.2em] text-white"
         >
           Gafar Aleshe
         </a>
-        <div className="flex items-center gap-1">
-          <a
-            href="/cinema/shop"
-            className="rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white/80 transition-colors hover:text-white"
-          >
-            Cinema
-          </a>
-          <a
-            href="/links"
-            className="rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white/80 transition-colors hover:text-white"
-          >
-            Links
-          </a>
-          <a
-            href="/"
-            className="rounded-full border border-white/30 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white transition-colors hover:bg-white/10"
-          >
-            Portfolio ↗
-          </a>
-        </div>
+        <a
+          href="/links"
+          className="font-mono text-[11px] uppercase tracking-[0.15em] text-white/70 transition-colors hover:text-white"
+        >
+          Links
+        </a>
       </header>
 
-      <main className="mx-auto max-w-3xl pb-14">
-        <PolarEmbed />
-        <NewsletterPopup />
-        {/* Intro card */}
-        <Reveal y={24}>
-          <section
-            className="relative rounded-md border border-ink/10 bg-paper px-6 py-8 shadow-[0_30px_80px_-24px_rgba(0,0,0,0.55)] sm:px-10 sm:py-10"
-            style={DOTTED}
-          >
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-ink-muted">
-              Shop:
-            </p>
-            <h1 className="mt-1 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-ink sm:text-5xl">
-              LUTs &amp; Presets
-            </h1>
-            <p className="mt-4 max-w-md font-mono text-[13px] leading-relaxed text-ink-soft">
-              Colour grades and presets from my work as SHOTBYGAFAR. Instant
-              download after checkout — use them across photo and video.
-            </p>
-          </section>
-        </Reveal>
+      <main className="mx-auto max-w-2xl pb-14">
+        <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+          Wallpapers
+        </h1>
+        <p className="mt-3 max-w-md font-mono text-[13px] leading-relaxed text-white/60">
+          Wallpaper packs from my photos and films. First drop coming soon.
+        </p>
 
-        {/* Products */}
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {products.map((p, i) => {
-            const isLive = live(p);
-            return (
-              <Reveal key={p.slug} delay={i * 0.08} className="flex">
-                <div
-                  className="flex w-full flex-col overflow-hidden rounded-md border border-ink/10 bg-paper shadow-sm"
-                  style={DOTTED}
+        <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+          {products.map(p => (
+            <li
+              key={p.slug}
+              className="flex items-center justify-between gap-4 py-4"
+            >
+              <div>
+                <p className="font-mono text-[13px] font-semibold uppercase tracking-wide text-white">
+                  {p.name}
+                </p>
+                <p className="font-mono text-[11px] text-white/50">{p.kind}</p>
+              </div>
+              {isLive(p) ? (
+                <a
+                  href={p.checkoutUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-md bg-white px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wide text-black transition-opacity hover:opacity-85"
                 >
-                  <div
-                    className={`h-28 bg-gradient-to-br ${p.accent} flex items-end p-4`}
-                  >
-                    <span className="rounded bg-black/25 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-white backdrop-blur-sm">
-                      {p.kind}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-start justify-between gap-2">
-                      <h2 className="font-display text-lg font-bold uppercase tracking-tight text-ink">
-                        {p.name}
-                      </h2>
-                      <span className="font-mono text-sm font-semibold text-ink">
-                        {p.price}
-                      </span>
-                    </div>
-                    <p className="mt-2 flex-1 font-mono text-[12px] leading-relaxed text-ink-dim">
-                      {p.description}
-                    </p>
-                    <a
-                      href={p.checkoutUrl}
-                      target={isLive ? "_blank" : undefined}
-                      rel={isLive ? "noreferrer" : undefined}
-                      aria-disabled={!isLive}
-                      {...(isLive
-                        ? {
-                            "data-polar-checkout": "",
-                            "data-polar-checkout-theme": "light",
-                          }
-                        : {})}
-                      className={`mt-4 flex items-center justify-center gap-2 rounded-md px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wide transition-opacity ${
-                        isLive
-                          ? "bg-ink text-paper hover:opacity-90"
-                          : "cursor-not-allowed border border-ink/15 bg-tile text-ink-faint"
-                      }`}
-                    >
-                      {isLive ? (
-                        <>
-                          Buy {p.price}
-                          <ArrowUpRight className="h-4 w-4" />
-                        </>
-                      ) : (
-                        "Coming soon"
-                      )}
-                    </a>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+                  Buy {p.price}
+                </a>
+              ) : (
+                <span className="font-mono text-[11px] uppercase tracking-wide text-white/40">
+                  Coming soon
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
 
         <NewsletterForm />
-
-        {/* Footer */}
-        <div className="mx-auto mt-6 flex max-w-3xl items-center justify-between px-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
-            © {new Date().getFullYear()} Gafar Aleshe
-          </p>
-          <a
-            href="/links"
-            className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 transition-colors hover:text-white"
-          >
-            All Links →
-          </a>
-        </div>
       </main>
     </div>
   );

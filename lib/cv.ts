@@ -93,6 +93,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "HermiteCut",
+    tagline: "Effects, motion and sound plugin for DaVinci Resolve",
+    stack: ["Lua", "Python", "TypeScript"],
+    links: [{ label: "cut.hermitelabs.com", href: "https://cut.hermitelabs.com" }],
+    bullets: [
+      "Shipped a desktop plugin for DaVinci Resolve (macOS and Windows) with 90+ effects, transitions and titles, 80+ sound effects, a speed-graph editor, beat markers and captions.",
+      "Planned the roadmap through on-device auto-subtitling and a swappable local AI layer, with no cloud processing of user footage.",
+    ],
+  },
+  {
+    name: "LinkVault",
+    tagline: "Affiliate link storefront for creators",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle ORM"],
+    links: [
+      { label: "GitHub", href: "https://github.com/gafaraleshe/linkvault" },
+    ],
+    bullets: [
+      "Built a kit.co-style storefront where each product carries an affiliate link per region, with edge middleware routing every visitor to the link that pays in their country.",
+      "Implemented Supabase magic-link and Google auth, drag-and-drop collections and per-country click analytics on a Drizzle/PostgreSQL schema.",
+    ],
+  },
+  {
     name: "Compound",
     tagline: "Secure studio booking system",
     stack: ["React", "Node.js", "Express", "SQLite"],
@@ -115,6 +137,27 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+
+// Smaller and earlier work, listed on the home page from GitHub.
+export const earlierProjects: { name: string; detail: string; href: string }[] =
+  [
+    {
+      name: "FrontToBack Database System",
+      detail: "Python + SQLite client, employee and order records, with merge sort and binary search",
+      href: "https://github.com/gafaraleshe/EmployeeManagementSystem",
+    },
+    {
+      name: "Financial Transaction Tracker",
+      detail: "Python command-line tracker for income, expenses and category summaries",
+      href: "https://github.com/gafaraleshe/FinancialTransactionTracker",
+    },
+    {
+      name: "First portfolio",
+      detail: "Hand-written HTML and CSS, my first site",
+      href: "https://github.com/gafaraleshe/Portfolio",
+    },
+  ];
 
 export const skills: [string, string[]][] = [
   ["Language", ["TypeScript", "JavaScript", "Python"]],
