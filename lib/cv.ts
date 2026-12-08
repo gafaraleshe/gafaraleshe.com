@@ -10,7 +10,10 @@ export const NAME = "Gafar Aleshe";
 export const TITLE = "Software Engineer";
 export const LOCATION = "United Kingdom";
 
-export const EMAIL = "gafaraleshe2411@gmail.com";
+/** Public contact address used across the website. */
+export const EMAIL = "contact@gafaraleshe.com";
+/** Personal address kept on the CV only, so recruiters reach the main inbox. */
+export const CV_EMAIL = "gafaraleshe2411@gmail.com";
 export const SITE_URL = "https://gafaraleshe.com";
 export const GITHUB_URL = "https://github.com/gafaraleshe";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/gafaraleshe/";
