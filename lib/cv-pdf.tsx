@@ -18,7 +18,7 @@ import {
 } from "@react-pdf/renderer";
 import {
   CV_PDF,
-  EMAIL,
+  CV_EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
   LOCATION,
@@ -156,7 +156,7 @@ function Bullets({ items }: { items: string[] }) {
 
 export function CvDocument() {
   const contact = [
-    { label: EMAIL, href: `mailto:${EMAIL}` },
+    { label: CV_EMAIL, href: `mailto:${CV_EMAIL}` },
     { label: bare(SITE_URL), href: SITE_URL },
     { label: bare(GITHUB_URL), href: GITHUB_URL },
     { label: bare(LINKEDIN_URL), href: LINKEDIN_URL },
