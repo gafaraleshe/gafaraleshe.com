@@ -6,8 +6,6 @@ import {
   GITHUB_URL,
   LINKEDIN_URL,
   LOCATION,
-  PHONE,
-  PHONE_HREF,
 } from "@/lib/cv";
 
 export const metadata: Metadata = {
@@ -23,12 +21,6 @@ export default function ContactPage() {
     >
       <Rows>
         <Row label="Email" detail={EMAIL} href={`mailto:${EMAIL}`} />
-        <Row label="Phone" detail={PHONE} href={PHONE_HREF} />
-        <Row
-          label="WhatsApp"
-          detail={PHONE}
-          href="https://wa.me/447882655541"
-        />
         <Row label="LinkedIn" detail="in/gafaraleshe" href={LINKEDIN_URL} />
         <Row label="GitHub" detail="gafaraleshe" href={GITHUB_URL} />
         <Row

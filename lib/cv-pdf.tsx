@@ -23,8 +23,6 @@ import {
   LINKEDIN_URL,
   LOCATION,
   NAME,
-  PHONE,
-  PHONE_HREF,
   SITE_URL,
   TITLE,
   certifications,
@@ -158,7 +156,6 @@ function Bullets({ items }: { items: string[] }) {
 
 export function CvDocument() {
   const contact = [
-    { label: PHONE, href: PHONE_HREF },
     { label: EMAIL, href: `mailto:${EMAIL}` },
     { label: bare(SITE_URL), href: SITE_URL },
     { label: bare(GITHUB_URL), href: GITHUB_URL },

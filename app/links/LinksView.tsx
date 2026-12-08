@@ -43,8 +43,6 @@ import {
   GITHUB_URL,
   LINKEDIN_URL,
   LOCATION,
-  PHONE,
-  PHONE_HREF,
 } from "@/lib/cv";
 import { YOUTUBE_URL, type LatestVideo as Video } from "@/lib/youtube";
 
@@ -528,12 +526,6 @@ export default function LinksView({ video }: { video: Video | null }) {
             © {new Date().getFullYear()} Gafar Aleshe
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a
-              href={PHONE_HREF}
-              className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
-            >
-              {PHONE}
-            </a>
             <a
               href={`mailto:${EMAIL}`}
               className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
