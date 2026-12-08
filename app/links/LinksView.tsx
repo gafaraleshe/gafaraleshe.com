@@ -174,7 +174,7 @@ const work: LinkItem[] = [
   {
     title: "Portfolio",
     description: "Experience, projects and skills",
-    href: "/",
+    href: "/code",
     image: "/assets/work/gafaraleshe.webp",
   },
   {
@@ -383,7 +383,7 @@ export default function LinksView({ video }: { video: Video | null }) {
   return (
     <div className="min-h-screen px-4 py-5 sm:px-8 sm:py-8">
       <SiteNav
-        cta={{ href: "/", label: "Portfolio" }}
+        cta={{ href: "/code", label: "Portfolio" }}
         className="max-w-[760px]"
       />
 
@@ -543,7 +543,7 @@ export default function LinksView({ video }: { video: Video | null }) {
             {LOCATION}
           </p>
           <a
-            href="/"
+            href="/code"
             className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
           >
             Portfolio →
