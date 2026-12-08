@@ -2,8 +2,8 @@
 
 /*
  * The nav that sits on the grid above the home and links sheets: the GA
- * monogram, Cinema, Shop and Contact, and one outlined pill pointing at the other
- * page (Links from home, Portfolio from links).
+ * monogram, Code, Cinema, Shop and Contact, and one outlined pill pointing at
+ * the links page (or back to the portfolio from links).
  */
 
 import { motion } from "framer-motion";
@@ -32,6 +32,9 @@ export function SiteNav({
         GA
       </a>
       <div className="flex items-center gap-1">
+        <a href="/code" className={ITEM}>
+          Code
+        </a>
         <a href="/cinema" className={ITEM}>
           Cinema
         </a>
