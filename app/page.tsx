@@ -31,8 +31,6 @@ import {
   EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
-  PHONE,
-  PHONE_HREF,
   certifications,
   earlierProjects,
   education,
@@ -541,8 +539,8 @@ function HomeContent() {
             className="mt-6 space-y-3.5 text-[14.5px] leading-[1.75] text-ink-dim sm:text-[15.5px]"
           >
             <p>
-              Hey, I&apos;m Gafar — a software engineer based in{" "}
-              <span className="text-ink">Portsmouth, UK</span>. I work across
+              Hey, I&apos;m Gafar — a software engineer based in the{" "}
+              <span className="text-ink">UK</span>. I work across
               full-stack and frontend, building accessible, type-safe web apps
               with TypeScript, React, Next.js and Node.js.
             </p>
@@ -717,12 +715,6 @@ function HomeContent() {
           </p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <a
-              href={PHONE_HREF}
-              className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
-            >
-              {PHONE}
-            </a>
-            <a
               href={`mailto:${EMAIL}`}
               className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
             >
@@ -735,7 +727,7 @@ function HomeContent() {
       <div className="mx-auto max-w-[760px]">
         <div className="mt-6 flex items-center justify-between px-1">
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
-            Portsmouth, United Kingdom
+            United Kingdom
           </p>
           <a
             href="/links"

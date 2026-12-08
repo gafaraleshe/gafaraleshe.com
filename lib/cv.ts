@@ -8,11 +8,9 @@
 
 export const NAME = "Gafar Aleshe";
 export const TITLE = "Software Engineer";
-export const LOCATION = "Portsmouth, United Kingdom";
+export const LOCATION = "United Kingdom";
 
 export const EMAIL = "gafaraleshe2411@gmail.com";
-export const PHONE = "+44 7882 655541";
-export const PHONE_HREF = "tel:+447882655541";
 export const SITE_URL = "https://gafaraleshe.com";
 export const GITHUB_URL = "https://github.com/gafaraleshe";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/gafaraleshe/";
@@ -24,7 +22,7 @@ export const CV_FILENAME = "Gafar_Aleshe_CV.pdf";
 // One paragraph for the top of the PDF; the home page writes its own intro
 // with links.
 export const summary =
-  "Software engineer and Computer Science student in Portsmouth, UK, working across full-stack and frontend development. I build accessible, type-safe web apps with TypeScript, React, Next.js and Node.js — 25+ shipped at FrontToBack — and I'm building Hermite Labs, software for creative businesses, starting with the HermiteFlow CRM and invoicing app.";
+  "Software engineer and Computer Science student in the UK, working across full-stack and frontend development. I build accessible, type-safe web apps with TypeScript, React, Next.js and Node.js — 25+ shipped at FrontToBack — and I'm building Hermite Labs, software for creative businesses, starting with the HermiteFlow CRM and invoicing app.";
 
 export type Experience = {
   company: string;
@@ -41,7 +39,7 @@ export const experience: Experience[] = [
     company: "FrontToBack",
     companyHref: "https://fronttobackdev.com/",
     role: "Frontend Developer & Creative Director",
-    location: "Portsmouth, UK",
+    location: "UK",
     start: "Dec 22",
     end: "Now",
     bullets: [
@@ -56,7 +54,7 @@ export const experience: Experience[] = [
     company: "SHOTBYGAFAR",
     companyHref: "https://shotbygafar.com",
     role: "Founder & Creative Director",
-    location: "Portsmouth, UK",
+    location: "UK",
     start: "Aug 24",
     end: "Now",
     bullets: [
