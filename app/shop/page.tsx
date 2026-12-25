@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { CheckoutFailed } from "@/components/CheckoutFailed";
 import { PackHero } from "@/components/PackHero";
 import { SimplePage } from "@/components/SimplePage";
 import { EMAIL } from "@/lib/cv";
-import { pack, preview, shopIsOpen } from "@/lib/shop";
+import { pack, preview } from "@/lib/shop";
 import NewsletterForm from "../newsletter-form";
 
 export const metadata: Metadata = {
@@ -10,13 +11,7 @@ export const metadata: Metadata = {
   description: `${pack.name}, wallpapers by Gafar Aleshe: ${pack.detail}, ${pack.price}.`,
 };
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ checkout?: string }>;
-}) {
-  const failed = (await searchParams).checkout === "failed";
-
+export default function ShopPage() {
   return (
     <SimplePage
       title="Wallpapers"
@@ -41,27 +36,16 @@ export default async function ShopPage({
             </a>
           </p>
         </div>
-        {shopIsOpen() ? (
-          <form action="/api/checkout" method="post" className="shrink-0">
-            <button
-              type="submit"
-              className="rounded-md bg-white px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-wide text-black transition-opacity hover:opacity-85"
-            >
-              Buy {pack.price}
-            </button>
-          </form>
-        ) : (
-          <span className="shrink-0 font-mono text-[11px] uppercase tracking-wide text-white/60">
-            Coming soon
-          </span>
-        )}
+        <form action="/api/checkout" method="post" className="shrink-0">
+          <button
+            type="submit"
+            className="rounded-md bg-white px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-wide text-black transition-opacity hover:opacity-85"
+          >
+            Buy {pack.price}
+          </button>
+        </form>
       </div>
-      {failed && (
-        <p role="alert" className="mt-3 font-mono text-[12px] text-red-400">
-          Checkout didn&apos;t open and you haven&apos;t been charged. Please
-          try again.
-        </p>
-      )}
+      <CheckoutFailed />
 
       <ul className="mt-8 grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2">
         {pack.wallpapers.map(name => (

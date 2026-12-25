@@ -1,6 +1,6 @@
-import { get } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { EMAIL } from "@/lib/cv";
+import { openPack } from "@/lib/pack-file";
 import { pack } from "@/lib/shop";
 import { getStripe, orderStatus } from "@/lib/stripe";
 
@@ -26,12 +26,11 @@ export async function GET(request: Request) {
     }
     if (status !== "paid") return fail("This download link isn't valid.", 403);
 
-    const file = await get(pack.blobPath, { access: "private" });
-    if (file?.statusCode !== 200) throw new Error("Pack missing from Blob");
-    return new NextResponse(file.stream, {
+    const file = await openPack();
+    if (!file) throw new Error("The pack's zip is missing");
+    return new NextResponse(file, {
       headers: {
         "Content-Type": "application/zip",
-        "Content-Length": String(file.blob.size),
         "Content-Disposition": `attachment; filename="${pack.fileName}"`,
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
