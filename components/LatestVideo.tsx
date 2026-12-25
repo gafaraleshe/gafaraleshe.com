@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * The links page's "Latest video" card: the newest upload from lib/youtube.ts
+ * The "Latest video" card on the home and links pages: the newest upload from lib/youtube.ts
  * as a 16:9 thumbnail with a play button. The YouTube player (privacy-enhanced
  * youtube-nocookie.com) only loads once it's clicked, so the page stays light.
  * With no video it falls back to a subscribe prompt.
@@ -35,10 +35,16 @@ function ago(iso: string) {
   return "just now";
 }
 
-export function LatestVideo({ video }: { video: Video | null }) {
+export function LatestVideo({
+  video,
+  subscribers,
+}: {
+  video?: Video;
+  subscribers?: string;
+}) {
   const [playing, setPlaying] = useState(false);
-  // maxresdefault is missing on some older or low-res uploads; hqdefault
-  // always exists.
+  // maxresdefault is missing on some older or low-res uploads, where YouTube
+  // answers with a 120px grey placeholder; hqdefault always exists.
   const [thumb, setThumb] = useState<"maxresdefault" | "hqdefault">(
     "maxresdefault"
   );
@@ -92,6 +98,14 @@ export function LatestVideo({ video }: { video: Video | null }) {
             <img
               src={`https://i.ytimg.com/vi/${video.id}/${thumb}.jpg`}
               alt=""
+              // The ref covers an image that finished before hydration.
+              ref={img => {
+                if (img?.complete && img.naturalWidth <= 120)
+                  setThumb("hqdefault");
+              }}
+              onLoad={e => {
+                if (e.currentTarget.naturalWidth <= 120) setThumb("hqdefault");
+              }}
               onError={() => setThumb("hqdefault")}
               className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover/play:scale-[1.03]"
             />
@@ -124,7 +138,7 @@ export function LatestVideo({ video }: { video: Video | null }) {
               from the cached server render by an hour or so. */}
           <p
             suppressHydrationWarning
-            className="mt-1 font-mono text-[11.5px] tracking-[0.02em] text-ink-faint"
+            className="mt-1 font-mono text-[11.5px] tracking-[0.02em] text-ink-muted"
           >
             <a
               href={YOUTUBE_URL}
@@ -134,6 +148,13 @@ export function LatestVideo({ video }: { video: Video | null }) {
             >
               @gafaraleshe
             </a>
+            {subscribers && (
+              <>
+                {" "}
+                · {subscribers}{" "}
+                {subscribers === "1" ? "subscriber" : "subscribers"}
+              </>
+            )}
             {when && <> · {when}</>}
           </p>
         </div>

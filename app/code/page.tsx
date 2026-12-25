@@ -21,6 +21,7 @@ import {
   XGlyph,
 } from "@/components/BrandIcons";
 import { GitHubActivity } from "@/components/GitHubActivity";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { SkillIcon } from "@/components/SkillIcons";
 import { WorkGrid, type WorkItem } from "@/components/WorkGrid";
@@ -695,19 +696,7 @@ export default function CodePage() {
         </div>
 
         {/* ── Footer ── */}
-        <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-5">
-          <p className="font-mono text-[11.5px] tracking-[0.02em] text-ink-faint">
-            © {new Date().getFullYear()} Gafar Aleshe
-          </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a
-              href={`mailto:${EMAIL}`}
-              className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
-            >
-              {EMAIL}
-            </a>
-          </div>
-        </footer>
+        <SiteFooter />
       </main>
 
       <div className="mx-auto max-w-[760px]">

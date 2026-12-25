@@ -1,15 +1,16 @@
 /*
- * Latest upload from youtube.com/@gafaraleshe, for the links page's "Latest
- * video" card. No API key needed; two sources, best first:
- *   1. The channel's RSS feed. Clean XML with publish dates, but it lists
- *      Shorts too (skipped: a vertical clip doesn't suit the 16:9 card) and
- *      YouTube serves it intermittently.
+ * Live data from youtube.com/@gafaraleshe: the newest uploads, the subscriber
+ * count and the video descriptions (lib/gear.ts reads products out of them).
+ * No API key needed; two public sources, fetched together:
+ *   1. The channel's RSS feed. Clean XML with publish dates and descriptions,
+ *      but it lists Shorts too (skipped: a vertical clip doesn't suit the 16:9
+ *      card) and YouTube serves it intermittently.
  *   2. The channel's Videos tab, parsed from the ytInitialData JSON the page
- *      embeds. Long-form uploads only, newest first.
+ *      embeds. Long-form uploads only, newest first, plus the subscriber count.
  *
- * Cached for an hour, so a new upload shows up within the hour without a
- * redeploy. Any failure resolves to null and the card falls back to a
- * subscribe prompt, so the page never breaks.
+ * Cached for ten minutes, so a new upload shows up without a redeploy. Any
+ * failure resolves to empty data and the card falls back to a subscribe
+ * prompt, so the page never breaks.
  */
 
 export const YOUTUBE_HANDLE = "gafaraleshe";
@@ -25,7 +26,14 @@ export type LatestVideo = {
   publishedText?: string;
 };
 
-const REVALIDATE = 3600; // one hour, matching app/links/page.tsx
+export type Channel = {
+  // Long-form uploads, newest first.
+  videos: LatestVideo[];
+  // As YouTube words it: "102", "1.2K".
+  subscribers?: string;
+};
+
+const REVALIDATE = 600; // ten minutes, matching the pages that use this
 const TIMEOUT_MS = 8000;
 const HEADERS = {
   "User-Agent":
@@ -36,38 +44,69 @@ const HEADERS = {
 };
 const VIDEO_ID = /^[\w-]{11}$/;
 
-export async function fetchLatestVideo(): Promise<LatestVideo | null> {
-  return (
-    (await fromFeed().catch(() => null)) ??
-    (await fromChannelPage().catch(() => null))
-  );
+// Keeps ancient one-offs (a 2020 test stream) out of "More videos".
+const MAX_AGE_MS = 2 * 365 * 24 * 60 * 60 * 1000;
+
+export async function fetchChannel(): Promise<Channel> {
+  const [feed, page] = await Promise.all([
+    fetchFeed(),
+    fromChannelPage().catch((): Channel => ({ videos: [] })),
+  ]);
+  const uploads = feed
+    .filter(entry => !entry.isShort)
+    .filter(
+      ({ published }, i) =>
+        i === 0 ||
+        !published ||
+        Date.now() - new Date(published).getTime() < MAX_AGE_MS
+    )
+    .map(({ id, title, published }) => ({ id, title, published }));
+  return {
+    videos: uploads.length ? uploads : page.videos,
+    subscribers: page.subscribers,
+  };
 }
 
 // ── 1. RSS feed ──
 
-async function fromFeed(): Promise<LatestVideo | null> {
-  const res = await fetch(
-    `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`,
-    {
-      headers: HEADERS,
-      next: { revalidate: REVALIDATE },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+export type FeedEntry = LatestVideo & { isShort: boolean; description: string };
+
+/** The channel's last 15 uploads, Shorts included; empty on any failure. */
+export async function fetchFeed(): Promise<FeedEntry[]> {
+  try {
+    const res = await fetch(
+      `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`,
+      {
+        headers: HEADERS,
+        next: { revalidate: REVALIDATE },
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      }
+    );
+    return res.ok ? parseFeed(await res.text()) : [];
+  } catch {
+    return [];
+  }
+}
+
+function parseFeed(xml: string): FeedEntry[] {
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].flatMap(
+    ([, entry]) => {
+      const id = /<yt:videoId>([^<]+)<\/yt:videoId>/.exec(entry)?.[1];
+      if (!id || !VIDEO_ID.test(id)) return [];
+      const link =
+        /<link rel="alternate" href="([^"]+)"/.exec(entry)?.[1] ?? "";
+      return {
+        id,
+        title: decodeXml(/<title>([^<]*)<\/title>/.exec(entry)?.[1] ?? ""),
+        published: /<published>([^<]+)<\/published>/.exec(entry)?.[1],
+        isShort: link.includes("/shorts/"),
+        description: decodeXml(
+          /<media:description>([^<]*)<\/media:description>/.exec(entry)?.[1] ??
+            ""
+        ),
+      };
     }
   );
-  if (!res.ok) return null;
-  const xml = await res.text();
-
-  for (const [, entry] of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
-    const id = /<yt:videoId>([^<]+)<\/yt:videoId>/.exec(entry)?.[1];
-    const link = /<link rel="alternate" href="([^"]+)"/.exec(entry)?.[1] ?? "";
-    if (!id || !VIDEO_ID.test(id) || link.includes("/shorts/")) continue;
-    return {
-      id,
-      title: decodeXml(/<title>([^<]*)<\/title>/.exec(entry)?.[1] ?? ""),
-      published: /<published>([^<]+)<\/published>/.exec(entry)?.[1],
-    };
-  }
-  return null;
 }
 
 function decodeXml(text: string) {
@@ -82,54 +121,46 @@ function decodeXml(text: string) {
 
 // ── 2. Channel page ──
 
-async function fromChannelPage(): Promise<LatestVideo | null> {
+async function fromChannelPage(): Promise<Channel> {
   const res = await fetch(`${YOUTUBE_URL}/videos`, {
     headers: HEADERS,
     next: { revalidate: REVALIDATE },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  if (!res.ok) return null;
+  if (!res.ok) return { videos: [] };
   const html = await res.text();
   const json = /var ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(
     html
   )?.[1];
-  if (!json) return null;
-  return firstVideo(JSON.parse(json));
+  return {
+    videos: json ? collectVideos(JSON.parse(json)) : [],
+    // The channel header's label: "102 subscribers, 9 videos".
+    subscribers: /"([\d.,]+[KM]?) subscribers?\b/.exec(html)?.[1],
+  };
 }
 
 type Node = Record<string, unknown>;
 const isNode = (v: unknown): v is Node =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
-// Depth-first, so the first hit is the top-left tile of the grid. YouTube
-// has shipped two shapes for it: the current lockupViewModel and the older
+// Depth-first, so hits come in grid order, newest first. YouTube has shipped
+// two shapes for a tile: the current lockupViewModel and the older
 // videoRenderer.
-function firstVideo(value: unknown): LatestVideo | null {
-  if (Array.isArray(value)) {
-    for (const item of value) {
-      const hit = firstVideo(item);
-      if (hit) return hit;
-    }
-    return null;
-  }
-  if (!isNode(value)) return null;
+function collectVideos(value: unknown): LatestVideo[] {
+  if (Array.isArray(value)) return value.flatMap(collectVideos);
+  if (!isNode(value)) return [];
 
   const lockup = value.lockupViewModel;
   if (isNode(lockup) && lockup.contentType === "LOCKUP_CONTENT_TYPE_VIDEO") {
     const video = fromLockup(lockup);
-    if (video) return video;
+    if (video) return [video];
   }
   const renderer = value.videoRenderer;
   if (isNode(renderer)) {
     const video = fromRenderer(renderer);
-    if (video) return video;
+    if (video) return [video];
   }
-
-  for (const child of Object.values(value)) {
-    const hit = firstVideo(child);
-    if (hit) return hit;
-  }
-  return null;
+  return Object.values(value).flatMap(collectVideos);
 }
 
 function fromLockup(lockup: Node): LatestVideo | null {

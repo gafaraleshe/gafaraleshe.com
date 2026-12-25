@@ -1,16 +1,21 @@
 /*
- * The plain page used by /cinema, /shop and /contact: the GA nav, a big
- * display title, one line under it, then whatever the page lists.
+ * The plain page used by the home page, /about, /cinema, /gear, /shop and
+ * /contact: the GA nav, a big display title, one line under it, whatever the
+ * page lists, then the footer.
  */
 
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 
 export function SimplePage({
   title,
   intro,
+  greeting = false,
   children,
 }: {
   title: string;
+  /** Sets the title in sentence case, as the home page's hello. */
+  greeting?: boolean;
   intro: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -18,13 +23,20 @@ export function SimplePage({
     <div className="min-h-screen px-4 py-5 sm:px-8 sm:py-8">
       <SiteNav cta={{ href: "/links", label: "Links" }} className="max-w-2xl" />
       <main className="mx-auto max-w-2xl px-1 pb-14 pt-6">
-        <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+        <h1
+          className={
+            greeting
+              ? "text-[32px] font-medium tracking-[-0.03em] text-white sm:text-[40px]"
+              : "font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl"
+          }
+        >
           {title}
         </h1>
-        <p className="mt-3 max-w-md font-mono text-[13px] leading-relaxed text-white/60">
+        <p className="mt-3 max-w-md pr-5 font-mono text-[13px] leading-relaxed text-white/60 sm:pr-0">
           {intro}
         </p>
         {children}
+        <SiteFooter tone="canvas" />
       </main>
     </div>
   );
