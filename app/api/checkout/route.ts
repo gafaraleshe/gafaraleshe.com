@@ -21,6 +21,7 @@ export async function POST(request: Request) {
       mode: "payment",
       // Stripe is the merchant of record: it handles VAT, receipts and disputes.
       managed_payments: { enabled: true },
+      branding_settings: { display_name: "Gafar Aleshe" },
       line_items: [
         {
           quantity: 1,
