@@ -11,6 +11,7 @@ import { useState, type ComponentType, type ReactNode } from "react";
 import { motion, type MotionProps } from "framer-motion";
 import {
   Aperture,
+  Camera,
   ArrowUpRight,
   Check,
   Copy,
@@ -34,6 +35,7 @@ import {
   YouTubeGlyph,
 } from "@/components/BrandIcons";
 import { LatestVideo } from "@/components/LatestVideo";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import NewsletterForm from "../newsletter-form";
 import {
@@ -212,6 +214,12 @@ const work: LinkItem[] = [
 
 const picks: LinkItem[] = [
   {
+    title: "My gear",
+    description: "Cameras, lights, desk and PC, all linked",
+    href: "/gear",
+    Icon: Camera,
+  },
+  {
     title: "Amazon Prime Student",
     description: "6-month free trial via my student link",
     href: "https://www.amazon.co.uk/joinstudent?tag=gafaraleshe08-21",
@@ -379,7 +387,13 @@ function LinkList({ items }: { items: LinkItem[] }) {
 
 // ── Page ──
 
-export default function LinksView({ video }: { video: Video | null }) {
+export default function LinksView({
+  video,
+  subscribers,
+}: {
+  video?: Video;
+  subscribers?: string;
+}) {
   return (
     <div className="min-h-screen px-4 py-5 sm:px-8 sm:py-8">
       <SiteNav
@@ -487,7 +501,7 @@ export default function LinksView({ video }: { video: Video | null }) {
               </a>
             }
           >
-            <LatestVideo video={video} />
+            <LatestVideo video={video} subscribers={subscribers} />
           </Section>
 
           <Section title="Work">
@@ -521,19 +535,7 @@ export default function LinksView({ video }: { video: Video | null }) {
         </div>
 
         {/* ── Footer ── */}
-        <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-5">
-          <p className="font-mono text-[11.5px] tracking-[0.02em] text-ink-faint">
-            © {new Date().getFullYear()} Gafar Aleshe
-          </p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a
-              href={`mailto:${EMAIL}`}
-              className="font-mono text-[11.5px] tracking-[0.02em] text-ink-muted transition-colors hover:text-ink"
-            >
-              {EMAIL}
-            </a>
-          </div>
-        </footer>
+        <SiteFooter />
       </main>
 
       <div className="mx-auto max-w-[760px]">
