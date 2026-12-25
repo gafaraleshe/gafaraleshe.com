@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CheckoutFailed } from "@/components/CheckoutFailed";
 import { PackHero } from "@/components/PackHero";
 import { SimplePage } from "@/components/SimplePage";
 import { EMAIL } from "@/lib/cv";
@@ -10,13 +11,10 @@ export const metadata: Metadata = {
   description: `${pack.name}, wallpapers by Gafar Aleshe: ${pack.detail}, ${pack.price}.`,
 };
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ checkout?: string }>;
-}) {
-  const failed = (await searchParams).checkout === "failed";
+// Cached, so a visit costs almost nothing; new settings show within ten minutes.
+export const revalidate = 600;
 
+export default function ShopPage() {
   return (
     <SimplePage
       title="Wallpapers"
@@ -56,12 +54,7 @@ export default async function ShopPage({
           </span>
         )}
       </div>
-      {failed && (
-        <p role="alert" className="mt-3 font-mono text-[12px] text-red-400">
-          Checkout didn&apos;t open and you haven&apos;t been charged. Please
-          try again.
-        </p>
-      )}
+      <CheckoutFailed />
 
       <ul className="mt-8 grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2">
         {pack.wallpapers.map(name => (

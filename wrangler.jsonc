@@ -1,0 +1,19 @@
+{
+  "name": "gafaraleshe-test",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "d3964293f3e14cc29043ee8558aa5405",
+    },
+    { "binding": "PACKS", "id": "d8323ed560044fcabd53f34fda471c86" },
+  ],
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "gafaraleshe-test" },
+  ],
+}

@@ -1,5 +1,5 @@
-import { head } from "@vercel/blob";
 import { NextResponse } from "next/server";
+import { openPack } from "@/lib/pack-file";
 import { pack, shopIsOpen } from "@/lib/shop";
 import { getStripe } from "@/lib/stripe";
 
@@ -12,8 +12,10 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Throws if the zip isn't in the store, so nobody pays for a missing file.
-    await head(pack.blobPath);
+    // Nobody pays for a file that hasn't been uploaded.
+    const file = await openPack();
+    if (!file) throw new Error("The pack's zip is missing");
+    await file.cancel();
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
