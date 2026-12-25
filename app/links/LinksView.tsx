@@ -15,6 +15,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Cpu,
   FileText,
   GraduationCap,
 } from "lucide-react";
@@ -220,6 +221,12 @@ const picks: LinkItem[] = [
     description: "6-month free trial via my student link",
     href: "https://www.amazon.co.uk/joinstudent?tag=gafaraleshe08-21",
     Icon: GraduationCap,
+  },
+  {
+    title: "My PC build",
+    description: "The full parts list on my gear page",
+    href: "/gear#editing-pc",
+    Icon: Cpu,
   },
   {
     title: "Dehancer",
@@ -430,9 +437,9 @@ export default function LinksView({
             {...softRise(0.05)}
             className="mt-5 text-[14.5px] leading-[1.75] text-ink-dim sm:text-[15.5px]"
           >
-            I build accessible, type-safe web apps and shoot photo and film as{" "}
+            I build websites and apps, and shoot photo and film as{" "}
             <span className="text-ink">SHOTBYGAFAR</span>. Everything I make,
-            post and recommend — in one place.
+            use and post is right here.
           </motion.p>
 
           {/* ── Socials ── */}

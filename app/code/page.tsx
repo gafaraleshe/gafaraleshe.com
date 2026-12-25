@@ -528,7 +528,7 @@ export default function CodePage() {
             <p>
               Hey, I&apos;m Gafar — a software engineer based in the{" "}
               <span className="text-ink">UK</span>. I work across
-              full-stack and frontend, building accessible, type-safe web apps
+              full-stack and frontend, building websites and apps
               with TypeScript, React, Next.js and Node.js.
             </p>
             <p>

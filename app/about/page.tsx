@@ -32,9 +32,8 @@ export default async function AboutPage() {
         />
         <div className="space-y-4 text-[15px] leading-[1.75] text-white/75">
           <p>
-            I&apos;m Gafar. I build accessible, type-safe web apps with
-            TypeScript, React, Next.js and Node.js, and I&apos;ve shipped 25+
-            sites and apps at{" "}
+            I&apos;m Gafar. I build websites and apps with TypeScript, React,
+            Next.js and Node.js, and I&apos;ve shipped 25+ sites and apps at{" "}
             <a
               className={LINK}
               href="https://fronttobackdev.com/"
