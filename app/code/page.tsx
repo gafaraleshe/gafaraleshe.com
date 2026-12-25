@@ -698,20 +698,6 @@ export default function CodePage() {
         {/* ── Footer ── */}
         <SiteFooter />
       </main>
-
-      <div className="mx-auto max-w-[760px]">
-        <div className="mt-6 flex items-center justify-between px-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
-            United Kingdom
-          </p>
-          <a
-            href="/links"
-            className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
-          >
-            All Links →
-          </a>
-        </div>
-      </div>
     </div>
   );
 }

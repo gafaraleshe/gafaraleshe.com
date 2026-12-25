@@ -67,15 +67,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.gafaraleshe.com"),
   title: "Gafar Aleshe — Software Engineer",
   description:
     "Gafar Aleshe — Software Engineer working across full-stack and frontend development. TypeScript, React, Next.js, Node.js and accessible interfaces. United Kingdom.",
   icons: { icon: "/favicon.svg" },
-  openGraph: {
-    title: "Gafar Aleshe — Software Engineer",
-    description:
-      "Software Engineer — Full-Stack & Frontend Development. United Kingdom.",
-  },
+  // Titles and descriptions follow each page; the image is
+  // app/opengraph-image.tsx.
+  openGraph: { type: "website", siteName: "Gafar Aleshe" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

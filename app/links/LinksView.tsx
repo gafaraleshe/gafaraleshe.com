@@ -4,7 +4,7 @@
  * Links — the same paper sheet, header and quiet section labels as the home
  * page, holding a link-in-bio: a grid of social tiles in their brand
  * colours, the latest YouTube upload, then grouped link rows (work, picks &
- * deals, contact).
+ * deals).
  */
 
 import { useState, type ComponentType, type ReactNode } from "react";
@@ -15,7 +15,6 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Cpu,
   FileText,
   GraduationCap,
 } from "lucide-react";
@@ -27,7 +26,6 @@ import {
   HostingerGlyph,
   InstagramGlyph,
   LinkedInGlyph,
-  MailGlyph,
   SnapchatGlyph,
   TikTokGlyph,
   TwitchGlyph,
@@ -41,10 +39,8 @@ import NewsletterForm from "../newsletter-form";
 import {
   CV_FILENAME,
   CV_PDF,
-  EMAIL,
   GITHUB_URL,
   LINKEDIN_URL,
-  LOCATION,
 } from "@/lib/cv";
 import { YOUTUBE_URL, type LatestVideo as Video } from "@/lib/youtube";
 
@@ -224,12 +220,6 @@ const picks: LinkItem[] = [
     description: "6-month free trial via my student link",
     href: "https://www.amazon.co.uk/joinstudent?tag=gafaraleshe08-21",
     Icon: GraduationCap,
-  },
-  {
-    title: "My PC build",
-    description: "The full parts list on kit.co",
-    href: "https://kit.co/gafaraleshe/pc-build",
-    Icon: Cpu,
   },
   {
     title: "Dehancer",
@@ -512,45 +502,14 @@ export default function LinksView({
             <LinkList items={picks} />
           </Section>
 
-          <Section title="Say hello">
-            <ul role="list" className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <LinkRow
-                item={{
-                  title: "Email",
-                  description: EMAIL,
-                  href: `mailto:${EMAIL}`,
-                  Icon: MailGlyph,
-                }}
-              />
-              <LinkRow
-                item={{
-                  title: "Discord",
-                  description: "Hang out in the server",
-                  href: "https://discord.gg/UeuVcW6J5G",
-                  Icon: DiscordGlyph,
-                }}
-              />
-            </ul>
-          </Section>
         </div>
 
         {/* ── Footer ── */}
-        <SiteFooter />
       </main>
 
       <div className="mx-auto max-w-[760px]">
         <NewsletterForm />
-        <div className="mt-6 flex items-center justify-between px-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
-            {LOCATION}
-          </p>
-          <a
-            href="/code"
-            className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
-          >
-            Portfolio →
-          </a>
-        </div>
+        <SiteFooter tone="canvas" />
       </div>
     </div>
   );

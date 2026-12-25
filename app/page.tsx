@@ -1,12 +1,12 @@
 /*
- * Home — a hello, the newest YouTube upload, then a list of everywhere to go.
+ * Home — a hello, the newest YouTube upload and the ones before it; the nav
+ * covers everywhere else.
  * The videos and subscriber count come from the channel (lib/youtube.ts) and
  * update by themselves. The software portfolio lives at /code.
  */
 
 import { LatestVideo } from "@/components/LatestVideo";
-import { Row, Rows, SimplePage } from "@/components/SimplePage";
-import { CV_PDF, EMAIL } from "@/lib/cv";
+import { SimplePage } from "@/components/SimplePage";
 import { fetchChannel } from "@/lib/youtube";
 
 export const revalidate = 600; // ten minutes, matching lib/youtube.ts
@@ -57,29 +57,6 @@ export default async function Home() {
           </ul>
         </section>
       )}
-
-      <Rows>
-        <Row
-          label="About"
-          detail="Who I am and what I'm working on"
-          href="/about"
-        />
-        <Row
-          label="Code"
-          detail="Experience, projects and skills"
-          href="/code"
-        />
-        <Row label="Cinema" detail="Film, photo and colour" href="/cinema" />
-        <Row label="Shop" detail="Wallpaper packs" href="/shop" />
-        <Row
-          label="Gear"
-          detail="Everything I film, edit and code with"
-          href="/gear"
-        />
-        <Row label="CV" detail="Download the PDF" href={CV_PDF} />
-        <Row label="Links" detail="Socials and everything else" href="/links" />
-        <Row label="Contact" detail={EMAIL} href="/contact" />
-      </Rows>
     </SimplePage>
   );
 }
