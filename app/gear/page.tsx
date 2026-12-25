@@ -10,6 +10,10 @@ export const metadata: Metadata = {
     "The cameras, lights, audio, desk setup and editing PC Gafar Aleshe uses.",
 };
 
+// "EDITING PC" -> "editing-pc", which the links page points at.
+const slug = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 export default async function GearPage() {
   const sections = await fetchGear();
 
@@ -20,7 +24,7 @@ export default async function GearPage() {
     >
       <div className="mt-10 space-y-10">
         {sections.map(({ title, items }) => (
-          <section key={title}>
+          <section key={title} id={slug(title)} className="scroll-mt-8">
             <h2 className="font-mono text-[13px] font-semibold uppercase tracking-wide text-white">
               {title}
             </h2>

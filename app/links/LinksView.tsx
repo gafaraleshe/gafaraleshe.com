@@ -15,6 +15,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Cpu,
   FileText,
   GraduationCap,
 } from "lucide-react";
@@ -220,6 +221,12 @@ const picks: LinkItem[] = [
     description: "6-month free trial via my student link",
     href: "https://www.amazon.co.uk/joinstudent?tag=gafaraleshe08-21",
     Icon: GraduationCap,
+  },
+  {
+    title: "My PC build",
+    description: "The full parts list on my gear page",
+    href: "/gear#editing-pc",
+    Icon: Cpu,
   },
   {
     title: "Dehancer",
