@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PackHero } from "@/components/PackHero";
 import { SimplePage } from "@/components/SimplePage";
 import { EMAIL } from "@/lib/cv";
 import { pack, preview, shopIsOpen } from "@/lib/shop";
@@ -6,7 +7,7 @@ import NewsletterForm from "../newsletter-form";
 
 export const metadata: Metadata = {
   title: "Shop — Gafar Aleshe",
-  description: `${pack.name} by Gafar Aleshe: ${pack.detail}, ${pack.price}.`,
+  description: `${pack.name}, wallpapers by Gafar Aleshe: ${pack.detail}, ${pack.price}.`,
 };
 
 export default async function ShopPage({
@@ -15,29 +16,13 @@ export default async function ShopPage({
   searchParams: Promise<{ checkout?: string }>;
 }) {
   const failed = (await searchParams).checkout === "failed";
-  const hero = pack.wallpapers[0];
 
   return (
     <SimplePage
       title="Wallpapers"
-      intro="The first drop: six ribbed-glass wallpapers in one deep teal, for your MacBook and iPhone."
+      intro={`${pack.drop}: ${pack.name}. Six ribbed-glass wallpapers in one deep teal, for your MacBook and iPhone.`}
     >
-      <div className="relative mt-8 pb-10 pr-6 sm:pb-12 sm:pr-10">
-        <img
-          src={preview(hero, "macbook")}
-          alt={`${hero} on a MacBook`}
-          width={1300}
-          height={840}
-          className="h-auto w-full rounded-xl border border-white/15"
-        />
-        <img
-          src={preview(hero, "iphone")}
-          alt={`${hero} on an iPhone`}
-          width={420}
-          height={913}
-          className="absolute bottom-0 right-0 h-auto w-[21%] rounded-[14px] border-[3px] border-black shadow-[0_20px_50px_rgba(0,0,0,.7)] ring-1 ring-white/25 sm:rounded-[20px]"
-        />
-      </div>
+      <PackHero className="mt-8" />
 
       <div className="mt-6 flex items-center justify-between gap-4 border-y border-white/10 py-5">
         <div>

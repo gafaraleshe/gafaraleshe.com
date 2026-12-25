@@ -5,15 +5,16 @@
  */
 
 export const pack = {
-  slug: "wallpaper-pack-v1",
-  name: "Wallpaper Pack V1",
+  slug: "deepglass",
+  name: "Deepglass",
+  drop: "First drop",
   detail: "6 wallpapers, MacBook + iPhone sizes",
   /** VAT included. */
   pricePence: 300,
   price: "£3",
   /** Path of the zip in the Blob store, and the name buyers save it under. */
-  blobPath: "wallpaper-pack-v1.zip",
-  fileName: "Wallpaper Pack V1.zip",
+  blobPath: "deepglass.zip",
+  fileName: "Deepglass.zip",
   wallpapers: [
     "Original",
     "Undertow",
