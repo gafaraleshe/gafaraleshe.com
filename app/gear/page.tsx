@@ -11,8 +11,7 @@ export const metadata: Metadata = {
 };
 
 // "EDITING PC" -> "editing-pc", which the links page points at.
-const slug = (title: string) =>
-  title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export default async function GearPage() {
   const sections = await fetchGear();

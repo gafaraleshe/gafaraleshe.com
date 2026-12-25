@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.gafaraleshe.com"),
   title: "Gafar Aleshe — Software Engineer",
   description:
-    "Gafar Aleshe — Software Engineer working across full-stack and frontend development. TypeScript, React, Next.js, Node.js and accessible interfaces. United Kingdom.",
+    "Gafar Aleshe is a software engineer and filmmaker in the UK. Latest YouTube video, projects, photo and film work, and gear.",
   icons: { icon: "/favicon.svg" },
   // Titles and descriptions follow each page; the image is
   // app/opengraph-image.tsx.
