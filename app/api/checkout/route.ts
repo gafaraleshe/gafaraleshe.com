@@ -1,3 +1,4 @@
+import { head } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { pack, shopIsOpen } from "@/lib/shop";
 import { getStripe } from "@/lib/stripe";
@@ -11,6 +12,9 @@ export async function POST(request: Request) {
   }
 
   try {
+    // Throws if the zip isn't in the store, so nobody pays for a missing file.
+    await head(pack.blobPath);
+
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       // Stripe is the merchant of record: it handles VAT, receipts and disputes.

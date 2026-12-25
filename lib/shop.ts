@@ -10,8 +10,8 @@ export const pack = {
   drop: "First drop",
   detail: "6 wallpapers, MacBook + iPhone sizes",
   /** VAT included. */
-  pricePence: 300,
-  price: "£3",
+  pricePence: 500,
+  price: "£5",
   /** Path of the zip in the Blob store, and the name buyers save it under. */
   blobPath: "deepglass.zip",
   fileName: "Deepglass.zip",
