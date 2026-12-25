@@ -1,12 +1,14 @@
 /*
- * Home — a hello, the newest YouTube upload and the ones before it; the nav
- * covers everywhere else.
+ * Home — a hello, the newest YouTube upload and the ones before it, then the
+ * wallpaper pack; the nav covers everywhere else.
  * The videos and subscriber count come from the channel (lib/youtube.ts) and
  * update by themselves. The software portfolio lives at /code.
  */
 
 import { LatestVideo } from "@/components/LatestVideo";
+import { PackHero } from "@/components/PackHero";
 import { SimplePage } from "@/components/SimplePage";
+import { pack, preview, shopIsOpen } from "@/lib/shop";
 import { fetchChannel } from "@/lib/youtube";
 
 export const revalidate = 600; // ten minutes, matching lib/youtube.ts
@@ -57,6 +59,44 @@ export default async function Home() {
           </ul>
         </section>
       )}
+
+      <section aria-labelledby="wallpapers" className="mt-10">
+        <h2
+          id="wallpapers"
+          className="font-mono text-[13px] font-semibold uppercase tracking-wide text-white"
+        >
+          Wallpapers
+        </h2>
+        <a href="/shop" className="group mt-3 block">
+          <PackHero lazy />
+          <div className="mt-4 grid grid-cols-5 gap-2 sm:gap-3">
+            {pack.wallpapers.slice(1).map(name => (
+              <img
+                key={name}
+                src={preview(name, "iphone")}
+                alt={name}
+                width={420}
+                height={913}
+                loading="lazy"
+                className="h-auto w-full rounded-md border border-white/10 sm:rounded-lg"
+              />
+            ))}
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <div>
+              <p className="text-[14.5px] font-medium text-white">
+                {pack.name}
+              </p>
+              <p className="mt-1 font-mono text-[11.5px] text-white/60">
+                {pack.drop}, {shopIsOpen() ? pack.price : "coming soon"}
+              </p>
+            </div>
+            <span className="shrink-0 rounded-md border border-white/25 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wide text-white transition-colors group-hover:bg-white/10">
+              See the pack
+            </span>
+          </div>
+        </a>
+      </section>
     </SimplePage>
   );
 }
