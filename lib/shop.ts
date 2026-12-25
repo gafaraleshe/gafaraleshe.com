@@ -28,7 +28,7 @@ export const pack = {
 export const preview = (name: string, device: "macbook" | "iphone") =>
   `/wallpapers/v1/${name.toLowerCase().replace(/ /g, "-")}-${device}.webp`;
 
-/** Everything a sale needs. Until it's all set the page says "Coming soon". */
+/** Everything a sale needs. Checkout refuses to open until it's all set. */
 export const shopIsOpen = () =>
   Boolean(
     process.env.STRIPE_SECRET_KEY &&

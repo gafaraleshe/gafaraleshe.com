@@ -3,16 +3,13 @@ import { CheckoutFailed } from "@/components/CheckoutFailed";
 import { PackHero } from "@/components/PackHero";
 import { SimplePage } from "@/components/SimplePage";
 import { EMAIL } from "@/lib/cv";
-import { pack, preview, shopIsOpen } from "@/lib/shop";
+import { pack, preview } from "@/lib/shop";
 import NewsletterForm from "../newsletter-form";
 
 export const metadata: Metadata = {
   title: "Shop — Gafar Aleshe",
   description: `${pack.name}, wallpapers by Gafar Aleshe: ${pack.detail}, ${pack.price}.`,
 };
-
-// Cached, so a visit costs almost nothing; new settings show within ten minutes.
-export const revalidate = 600;
 
 export default function ShopPage() {
   return (
@@ -39,20 +36,14 @@ export default function ShopPage() {
             </a>
           </p>
         </div>
-        {shopIsOpen() ? (
-          <form action="/api/checkout" method="post" className="shrink-0">
-            <button
-              type="submit"
-              className="rounded-md bg-white px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-wide text-black transition-opacity hover:opacity-85"
-            >
-              Buy {pack.price}
-            </button>
-          </form>
-        ) : (
-          <span className="shrink-0 font-mono text-[11px] uppercase tracking-wide text-white/60">
-            Coming soon
-          </span>
-        )}
+        <form action="/api/checkout" method="post" className="shrink-0">
+          <button
+            type="submit"
+            className="rounded-md bg-white px-5 py-3 font-mono text-[12px] font-semibold uppercase tracking-wide text-black transition-opacity hover:opacity-85"
+          >
+            Buy {pack.price}
+          </button>
+        </form>
       </div>
       <CheckoutFailed />
 
