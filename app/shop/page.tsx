@@ -32,6 +32,14 @@ export default async function ShopPage({
           <p className="mt-1 font-mono text-[11px] leading-relaxed text-white/60">
             {pack.detail}
           </p>
+          <p className="font-mono text-[11px] leading-relaxed text-white/60">
+            <a
+              href="#terms"
+              className="underline underline-offset-2 hover:text-white"
+            >
+              All sales are final
+            </a>
+          </p>
         </div>
         {shopIsOpen() ? (
           <form action="/api/checkout" method="post" className="shrink-0">
@@ -79,17 +87,39 @@ export default async function ShopPage({
         ))}
       </ul>
 
-      <p className="mt-9 font-mono text-[11px] leading-relaxed text-white/60">
-        Checkout is by Stripe, sold through Link, who email your receipt. Your
-        download link comes from{" "}
-        <a
-          href={`mailto:${EMAIL}`}
-          className="underline underline-offset-2 hover:text-white"
+      <section aria-labelledby="terms" className="mt-9">
+        <h2
+          id="terms"
+          className="font-mono text-[13px] font-semibold uppercase tracking-wide text-white"
         >
-          {EMAIL}
-        </a>
-        . Broken link or charged twice? Email me and I&apos;ll sort it.
-      </p>
+          Terms
+        </h2>
+        <ul
+          role="list"
+          className="mt-3 space-y-2 font-mono text-[11px] leading-relaxed text-white/60"
+        >
+          <li>
+            All sales are final. This is a digital product, so I don&apos;t
+            offer refunds if you change your mind.
+          </li>
+          <li>
+            If a file is faulty, a link is broken or you were charged twice,
+            email{" "}
+            <a
+              href={`mailto:${EMAIL}`}
+              className="underline underline-offset-2 hover:text-white"
+            >
+              {EMAIL}
+            </a>{" "}
+            and I&apos;ll sort it. This doesn&apos;t affect your legal rights.
+          </li>
+          <li>
+            Checkout is by Stripe, sold through Link, who email your receipt.
+            Your download link comes from me.
+          </li>
+          <li>The wallpapers are for your own devices, not for resale.</li>
+        </ul>
+      </section>
       <NewsletterForm />
     </SimplePage>
   );
