@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { pack } from "@/lib/shop";
+import { findPack, type Pack } from "@/lib/shop";
 
 export function getStripe() {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -8,10 +8,12 @@ export function getStripe() {
     : null;
 }
 
-export type Order = "paid" | "pending" | "refunded" | "invalid";
+export type Order =
+  | { status: "paid" | "pending" | "refunded"; pack: Pack }
+  | { status: "invalid" };
 
 /**
- * Whether a Checkout Session bought the pack. The session id is the buyer's
+ * Which pack a Checkout Session bought, and whether it can be downloaded. The session id is the buyer's
  * download key: Stripe makes it unguessable, and asking Stripe each time means
  * a refunded order stops working without us storing anything.
  */
@@ -20,7 +22,7 @@ export async function orderStatus(
   sessionId: string | null | undefined
 ): Promise<Order> {
   if (!sessionId || !/^cs_[A-Za-z0-9_]{10,200}$/.test(sessionId)) {
-    return "invalid";
+    return { status: "invalid" };
   }
 
   let session: Stripe.Checkout.Session;
@@ -33,21 +35,21 @@ export async function orderStatus(
       error instanceof Stripe.errors.StripeError &&
       error.code === "resource_missing"
     ) {
-      return "invalid";
+      return { status: "invalid" };
     }
     throw error;
   }
 
-  if (session.metadata?.pack !== pack.slug) return "invalid";
-  if (session.status !== "complete") return "invalid";
-  if (session.payment_status === "unpaid") return "pending";
+  const pack = findPack(session.metadata?.pack);
+  if (!pack || session.status !== "complete") return { status: "invalid" };
+  if (session.payment_status === "unpaid") return { status: "pending", pack };
 
   const intent = session.payment_intent;
   const charge = typeof intent === "object" ? intent?.latest_charge : null;
   if (charge && typeof charge === "object" && charge.refunded) {
-    return "refunded";
+    return { status: "refunded", pack };
   }
-  return "paid";
+  return { status: "paid", pack };
 }
 
 export const downloadPath = (sessionId: string) =>

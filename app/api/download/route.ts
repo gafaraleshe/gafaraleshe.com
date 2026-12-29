@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { EMAIL } from "@/lib/cv";
 import { openPack } from "@/lib/pack-file";
-import { pack } from "@/lib/shop";
 import { getStripe, orderStatus } from "@/lib/stripe";
 
 const fail = (message: string, status: number) =>
@@ -17,21 +16,22 @@ export async function GET(request: Request) {
 
   const id = new URL(request.url).searchParams.get("session_id");
   try {
-    const status = await orderStatus(stripe, id);
-    if (status === "pending") {
+    const order = await orderStatus(stripe, id);
+    if (order.status === "pending") {
       return fail("Your payment is still going through. Try again soon.", 402);
     }
-    if (status === "refunded") {
+    if (order.status === "refunded") {
       return fail("This order was refunded, so its link has closed.", 403);
     }
-    if (status !== "paid") return fail("This download link isn't valid.", 403);
+    if (order.status !== "paid")
+      return fail("This download link isn't valid.", 403);
 
-    const file = await openPack();
+    const file = await openPack(order.pack);
     if (!file) throw new Error("The pack's zip is missing");
     return new NextResponse(file, {
       headers: {
         "Content-Type": "application/zip",
-        "Content-Disposition": `attachment; filename="${pack.fileName}"`,
+        "Content-Disposition": `attachment; filename="${order.pack.name}.zip"`,
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
       },

@@ -5,6 +5,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Keeps variables added in the dashboard when the site redeploys.
   "keep_vars": true,
+  // Otherwise the theme script in uncached pages calls a missing helper.
+  "keep_names": false,
   "workers_dev": true,
   "observability": { "enabled": true },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
@@ -18,4 +20,14 @@
   "services": [
     { "binding": "WORKER_SELF_REFERENCE", "service": "gafaraleshe-com" },
   ],
+  // Pull request previews get their own empty stores, never the live ones.
+  "previews": {
+    "kv_namespaces": [
+      {
+        "binding": "NEXT_INC_CACHE_KV",
+        "id": "0528c3de557142839b57aced4a96a1a9",
+      },
+      { "binding": "PACKS", "id": "766c4d17efc54ce595c8a95be5aeaa8d" },
+    ],
+  },
 }

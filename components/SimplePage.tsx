@@ -11,18 +11,22 @@ export function SimplePage({
   title,
   intro,
   greeting = false,
+  wide = false,
   children,
 }: {
   title: string;
   /** Sets the title in sentence case, as the home page's hello. */
   greeting?: boolean;
+  /** Room for the shop's grids and product pages. */
+  wide?: boolean;
   intro: React.ReactNode;
   children?: React.ReactNode;
 }) {
+  const width = wide ? "max-w-5xl" : "max-w-2xl";
   return (
     <div className="min-h-screen px-4 py-5 sm:px-8 sm:py-8">
-      <SiteNav cta={{ href: "/links", label: "Links" }} className="max-w-2xl" />
-      <main className="mx-auto max-w-2xl px-1 pb-14 pt-6">
+      <SiteNav cta={{ href: "/links", label: "Links" }} className={width} />
+      <main className={`mx-auto ${width} px-1 pb-14 pt-6`}>
         <h1
           className={
             greeting

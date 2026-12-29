@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import { SimplePage } from "@/components/SimplePage";
 import { EMAIL } from "@/lib/cv";
-import { pack } from "@/lib/shop";
 
 /** The thank-you page: looks the order up, then offers the download. */
 export function OrderResult() {
   const [id, setId] = useState("");
   const [status, setStatus] = useState("loading");
+  const [pack, setPack] = useState("Your pack");
 
   useEffect(() => {
     const sessionId =
@@ -17,7 +17,10 @@ export function OrderResult() {
     if (!sessionId) return setStatus("invalid");
     fetch(`/api/order?session_id=${encodeURIComponent(sessionId)}`)
       .then(res => res.json())
-      .then(data => setStatus(String(data.status)))
+      .then(data => {
+        if (data.pack) setPack(String(data.pack));
+        setStatus(String(data.status));
+      })
       .catch(() => setStatus("error"));
   }, []);
 
@@ -29,7 +32,7 @@ export function OrderResult() {
     return (
       <SimplePage
         title="Thank you"
-        intro={`${pack.name} is ready. I've also emailed you the link from ${EMAIL}, so you can download it again later.`}
+        intro={`${pack} is ready. I've also emailed you the link from ${EMAIL}, so you can download it again later.`}
       >
         <a
           href={`/api/download?session_id=${encodeURIComponent(id)}`}
