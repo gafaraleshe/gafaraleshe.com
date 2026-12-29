@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import type Stripe from "stripe";
 import { EMAIL } from "@/lib/cv";
-import { pack } from "@/lib/shop";
 import { downloadPath, getStripe, orderStatus } from "@/lib/stripe";
 
 /** Stripe calls this once a payment lands; it emails the buyer their link. */
@@ -35,9 +34,11 @@ export async function POST(request: Request) {
 
   const session = event.data.object;
   const to = session.customer_details?.email;
-  if ((await orderStatus(stripe, session.id)) !== "paid" || !to) {
+  const order = await orderStatus(stripe, session.id);
+  if (order.status !== "paid" || !to) {
     return NextResponse.json({ received: true });
   }
+  const { pack } = order;
 
   const link = new URL(downloadPath(session.id), request.url).toString();
   const { error } = await new Resend(resendKey).emails.send(

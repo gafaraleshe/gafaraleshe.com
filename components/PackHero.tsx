@@ -1,10 +1,12 @@
-import { pack, preview } from "@/lib/shop";
+import { preview, type Pack } from "@/lib/shop";
 
-/** The pack's lead wallpaper on a MacBook with an iPhone over the corner. */
+/** A pack's lead wallpaper on a MacBook with an iPhone over the corner. */
 export function PackHero({
+  pack,
   className = "",
   lazy = false,
 }: {
+  pack: Pack;
   className?: string;
   lazy?: boolean;
 }) {
@@ -13,7 +15,7 @@ export function PackHero({
   return (
     <div className={`relative pb-10 pr-6 sm:pb-12 sm:pr-10 ${className}`}>
       <img
-        src={preview(hero, "macbook")}
+        src={preview(pack, hero, "macbook")}
         alt={`${hero} on a MacBook`}
         width={1300}
         height={840}
@@ -21,7 +23,7 @@ export function PackHero({
         className="h-auto w-full rounded-xl border border-white/15"
       />
       <img
-        src={preview(hero, "iphone")}
+        src={preview(pack, hero, "iphone")}
         alt={`${hero} on an iPhone`}
         width={420}
         height={913}

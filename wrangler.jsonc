@@ -5,6 +5,8 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Keeps variables added in the dashboard when the site redeploys.
   "keep_vars": true,
+  // Otherwise the theme script in uncached pages calls a missing helper.
+  "keep_names": false,
   "workers_dev": true,
   "observability": { "enabled": true },
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },

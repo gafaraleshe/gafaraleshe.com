@@ -42,7 +42,7 @@ export function SiteNav({
       </a>
       <div className="order-last -mx-2 flex w-full items-center justify-between overflow-x-auto sm:order-none sm:mx-0 sm:ml-auto sm:mr-1 sm:w-auto">
         {ITEMS.map(({ href, label }) => {
-          const active = pathname === href;
+          const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <a
               key={href}
