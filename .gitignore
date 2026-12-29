@@ -114,3 +114,7 @@ temp/
 .webdev/
 
 .vercel
+
+# Cloudflare build
+.open-next/
+.wrangler/

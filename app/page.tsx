@@ -8,7 +8,7 @@
 import { LatestVideo } from "@/components/LatestVideo";
 import { PackHero } from "@/components/PackHero";
 import { SimplePage } from "@/components/SimplePage";
-import { pack, preview, shopIsOpen } from "@/lib/shop";
+import { pack, preview } from "@/lib/shop";
 import { fetchChannel } from "@/lib/youtube";
 
 export const revalidate = 600; // ten minutes, matching lib/youtube.ts
@@ -88,7 +88,7 @@ export default async function Home() {
                 {pack.name}
               </p>
               <p className="mt-1 font-mono text-[11.5px] text-white/60">
-                {pack.drop}, {shopIsOpen() ? pack.price : "coming soon"}
+                {pack.drop}, {pack.price}
               </p>
             </div>
             <span className="shrink-0 rounded-md border border-white/25 px-3.5 py-2 font-mono text-[11px] uppercase tracking-wide text-white transition-colors group-hover:bg-white/10">

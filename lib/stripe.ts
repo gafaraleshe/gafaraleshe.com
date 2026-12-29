@@ -3,7 +3,9 @@ import { pack } from "@/lib/shop";
 
 export function getStripe() {
   const key = process.env.STRIPE_SECRET_KEY;
-  return key ? new Stripe(key) : null;
+  return key
+    ? new Stripe(key, { httpClient: Stripe.createFetchHttpClient() })
+    : null;
 }
 
 export type Order = "paid" | "pending" | "refunded" | "invalid";
