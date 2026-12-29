@@ -30,8 +30,13 @@ const direct: Record<string, Handler> = {
 
 export default {
   fetch(request: Request, env: unknown, ctx: unknown) {
-    const handler =
-      direct[`${request.method} ${new URL(request.url).pathname}`];
+    const url = new URL(request.url);
+    if (url.hostname === "gafaraleshe.com") {
+      url.hostname = "www.gafaraleshe.com";
+      return Response.redirect(url.toString(), 308);
+    }
+
+    const handler = direct[`${request.method} ${url.pathname}`];
     return handler
       ? runWithCloudflareRequestContext(request, env, ctx, () =>
           handler(request)
