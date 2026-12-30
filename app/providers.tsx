@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { MotionProvider } from "@/components/motion";
+import { NewsletterPopup } from "@/components/NewsletterPopup";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -25,6 +26,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             {children}
             {/* The light/dark tab on the right edge (hidden on /cinema). */}
             <ThemeToggle />
+            <NewsletterPopup />
           </MotionProvider>
         </TooltipProvider>
       </ThemeProvider>

@@ -1,5 +1,5 @@
 /*
- * Newsletter sign-up, shared by the inline form and the shop popup. The
+ * Newsletter sign-up, shared by the inline form and the popup. The
  * list lives in Resend (app/api/subscribe); shotbygafar.com posts to the
  * same endpoint, so both sites build one list.
  *
@@ -11,7 +11,13 @@ const SUBSCRIBED_KEY = "newsletter:subscribed";
 const SNOOZE_KEY = "newsletter:snoozed-until";
 const SNOOZE_DAYS = 30;
 
-export type SubscribeResult = { ok: true } | { ok: false; error: string };
+export type SubscribeResult =
+  | {
+      ok: true;
+      /** Whether the discount code was emailed. */
+      discount: boolean;
+    }
+  | { ok: false; error: string };
 
 export async function subscribe(email: string): Promise<SubscribeResult> {
   try {
@@ -25,7 +31,7 @@ export async function subscribe(email: string): Promise<SubscribeResult> {
       return { ok: false, error: data?.error ?? "Something went wrong." };
     }
     markSubscribed();
-    return { ok: true };
+    return { ok: true, discount: data?.discount === true };
   } catch {
     return { ok: false, error: "Network error — please try again." };
   }
