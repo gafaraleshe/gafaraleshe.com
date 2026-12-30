@@ -14,6 +14,9 @@ const nextConfig = {
         permanent: false,
       },
       { source: "/cinema/shop", destination: "/shop", permanent: false },
+      // Deepglass is the only pack, so the shop is its page.
+      { source: "/shop/deepglass", destination: "/shop", permanent: false },
+      { source: "/shop/slow-light", destination: "/shop", permanent: false },
       // The old static résumé; the CV is generated at /cv.pdf.
       {
         source: "/assets/Gafar_Aleshe_Resume.pdf",

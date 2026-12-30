@@ -14,6 +14,8 @@ import { shouldPrompt, snooze, subscribe } from "@/lib/newsletter";
 
 const DELAY_MS = 8000;
 const SCROLL_SHARE = 0.45;
+/** How long someone must have stopped clicking or typing. */
+const PAUSE_MS = 5000;
 
 /** Never interrupt someone collecting an order or signing in. */
 const QUIET = ["/shop/thanks", "/account", "/sign-in", "/sign-up"];
@@ -31,22 +33,37 @@ export function NewsletterPopup() {
 
   useEffect(() => {
     if (quiet || !shouldPrompt()) return;
+    let timer = 0;
+    let lastInput = -PAUSE_MS;
     const show = () => {
+      window.clearTimeout(timer);
+      const wait = lastInput + PAUSE_MS - performance.now();
+      if (wait > 0) {
+        timer = window.setTimeout(show, wait);
+        return;
+      }
       stop();
       // Someone may have signed up in the page's own form meanwhile, or be
       // typing in it now.
       const typing = document.activeElement?.matches("input, textarea");
       if (shouldPrompt() && !typing) dialog.current?.showModal();
     };
-    const timer = window.setTimeout(show, DELAY_MS);
+    const onInput = () => {
+      lastInput = performance.now();
+    };
+    timer = window.setTimeout(show, DELAY_MS);
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (max > 0 && window.scrollY / max > SCROLL_SHARE) show();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointerdown", onInput);
+    window.addEventListener("keydown", onInput);
     function stop() {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointerdown", onInput);
+      window.removeEventListener("keydown", onInput);
     }
     return stop;
   }, [quiet]);
@@ -74,7 +91,7 @@ export function NewsletterPopup() {
     >
       <div className="relative">
         <img
-          src="/wallpapers/v1/undertow-macbook.webp"
+          src="/wallpapers/deepglass/panes.webp"
           alt=""
           className="h-32 w-full object-cover"
         />
@@ -97,7 +114,7 @@ export function NewsletterPopup() {
             ? "Check your inbox"
             : status === "joined"
               ? "You're on the list"
-              : "20% off your first pack"}
+              : "20% off Deepglass"}
         </h2>
         <p
           aria-live="polite"

@@ -31,6 +31,7 @@ export async function GET(request: Request) {
     return new NextResponse(file, {
       headers: {
         "Content-Type": "application/zip",
+        "Content-Length": String(order.pack.zip.bytes),
         "Content-Disposition": `attachment; filename="${order.pack.name}.zip"`,
         "Cache-Control": "private, no-store",
         "X-Content-Type-Options": "nosniff",
