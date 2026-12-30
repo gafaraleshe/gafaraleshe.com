@@ -37,6 +37,7 @@ import {
   experience,
   projects,
   skills,
+  type Entry,
 } from "@/lib/cv";
 
 const PROFILE_IMG = "/assets/gafar-profile.jpg";
@@ -271,8 +272,8 @@ function Experience() {
       </div>
 
       <ol
-        className="grid grid-cols-2 gap-x-4 gap-y-4"
-        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
+        className="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
+        style={{ "--cols": cols } as React.CSSProperties}
       >
         {experience.map(exp => (
           <li key={exp.company} className="sm:pr-4">
@@ -298,34 +299,36 @@ function Experience() {
             className="overflow-hidden"
           >
             <div className="mt-6 space-y-6 border-t border-ink/10 pt-6">
-              {experience.map(exp => (
-                <div key={exp.company}>
-                  <p className="text-[14px] text-ink">
-                    {exp.role} ·{" "}
-                    <a
-                      href={exp.companyHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link"
-                    >
-                      {exp.company}
-                    </a>
-                  </p>
-                  <p className="mt-0.5 font-mono text-[11.5px] tracking-[0.02em] text-ink-faint">
-                    {exp.location} · {exp.start} – {exp.end}
-                  </p>
-                  <ul className="mt-3 space-y-2">
-                    {exp.bullets.map(b => (
-                      <li
-                        key={b}
-                        className="relative pl-4 text-[13.5px] leading-relaxed text-ink-dim before:absolute before:left-0 before:text-ink-faint before:content-['–']"
+              {experience
+                .filter(exp => exp.bullets)
+                .map(exp => (
+                  <div key={exp.company}>
+                    <p className="text-[14px] text-ink">
+                      {exp.role} ·{" "}
+                      <a
+                        href={exp.companyHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link"
                       >
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                        {exp.company}
+                      </a>
+                    </p>
+                    <p className="mt-0.5 font-mono text-[11.5px] tracking-[0.02em] text-ink-faint">
+                      {exp.start} – {exp.end}
+                    </p>
+                    <ul className="mt-3 space-y-2">
+                      {exp.bullets?.map(b => (
+                        <li
+                          key={b}
+                          className="relative pl-4 text-[13.5px] leading-relaxed text-ink-dim before:absolute before:left-0 before:text-ink-faint before:content-['–']"
+                        >
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
             </div>
           </motion.div>
         )}
@@ -424,11 +427,7 @@ function Projects() {
 }
 
 // Numbered list after pysavant's "Field studies".
-function NumberedList({
-  items,
-}: {
-  items: { name: string; detail: string; note?: string }[];
-}) {
+function NumberedList({ items }: { items: Entry[] }) {
   return (
     <ol className="space-y-3">
       {items.map((item, i) => (
@@ -439,11 +438,14 @@ function NumberedList({
           <p className="text-[14px] leading-relaxed text-ink-muted sm:text-[14.5px]">
             <span className="text-ink">{item.name}</span>{" "}
             <span className="text-ink-faint">—</span> {item.detail}
-            {item.note && (
-              <span className="mt-0.5 block text-[13px] text-ink-faint">
-                {item.note}
+            {item.notes?.map(note => (
+              <span
+                key={note}
+                className="mt-0.5 block text-[13px] text-ink-faint"
+              >
+                {note}
               </span>
-            )}
+            ))}
           </p>
         </li>
       ))}
@@ -526,9 +528,9 @@ export default function CodePage() {
             className="mt-6 space-y-3.5 text-[14.5px] leading-[1.75] text-ink-dim sm:text-[15.5px]"
           >
             <p>
-              Hey, I&apos;m Gafar — a software engineer based in the{" "}
-              <span className="text-ink">UK</span>. I work across
-              full-stack and frontend, building websites and apps
+              Hey, I&apos;m Gafar — a software engineer and Computer Science
+              student based in <span className="text-ink">Portsmouth, UK</span>.
+              I work across full-stack and frontend, building websites and apps
               with TypeScript, React, Next.js and Node.js.
             </p>
             <p>
@@ -622,7 +624,7 @@ export default function CodePage() {
                   key={category}
                   className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-5"
                 >
-                  <dt className="w-28 shrink-0 text-[13px] text-ink-muted sm:text-[13.5px]">
+                  <dt className="w-40 shrink-0 text-[13px] text-ink-muted sm:text-[13.5px]">
                     {category}
                   </dt>
                   <dd className="flex flex-wrap gap-x-3 gap-y-2">
