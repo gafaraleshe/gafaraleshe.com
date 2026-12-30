@@ -77,8 +77,8 @@ export default function NewsletterForm({
       <p className={t.label}>Newsletter:</p>
       <h2 className={t.title}>Get new drops first</h2>
       <p className={t.body}>
-        Join the list for new wallpaper drops and behind-the-scenes — no spam,
-        unsubscribe any time.
+        Join the list for new wallpaper drops and I&apos;ll email you 20% off a
+        pack. No spam, unsubscribe any time.
       </p>
 
       {status === "done" ? (

@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { EMAIL } from "@/lib/cv";
+import { discountCode, PERCENT_OFF } from "@/lib/discount";
+import { getStripe } from "@/lib/stripe";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -76,17 +79,39 @@ export async function POST(request: Request) {
     );
   }
 
-  // Optional welcome email — only sent when a verified sender is configured.
-  const from = process.env.RESEND_FROM;
-  if (from) {
-    await resend.emails.send({
-      from,
-      to: [email],
-      subject: "You're on the list",
-      html: "<p>Thanks for subscribing — new wallpaper packs and drops will land in your inbox.</p>",
-      text: "Thanks for subscribing — new wallpaper packs and drops will land in your inbox.",
-    });
-  }
+  // shotbygafar.com shares this list but has no shop, so no code there.
+  const origin = request.headers.get("origin") ?? "";
+  const discount = ALLOWED_ORIGINS.has(origin)
+    ? false
+    : await sendDiscount(resend, email);
 
-  return NextResponse.json({ ok: true }, { headers });
+  return NextResponse.json({ ok: true, discount }, { headers });
+}
+
+/** Emails a new subscriber their code. They're on the list even if it fails. */
+async function sendDiscount(resend: Resend, email: string) {
+  const stripe = getStripe();
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!stripe || !secret) return false;
+  try {
+    const code = await discountCode(stripe, email, secret);
+    const shop = "https://www.gafaraleshe.com/shop";
+    const { error } = await resend.emails.send(
+      {
+        from: `Gafar Aleshe <${EMAIL}>`,
+        to: [email],
+        replyTo: EMAIL,
+        subject: `Your ${PERCENT_OFF}% off code`,
+        text: `Thanks for joining the list.\n\nYour code for ${PERCENT_OFF}% off one wallpaper pack: ${code}\n\nEnter it at checkout: ${shop}\n\nI'll email you when a new pack drops. To leave the list, reply and say so.\n\nGafar`,
+        html: `<p>Thanks for joining the list.</p><p>Your code for ${PERCENT_OFF}% off one wallpaper pack:</p><p style="font-size:22px"><strong>${code}</strong></p><p>Enter it at checkout in <a href="${shop}">the shop</a>.</p><p>I'll email you when a new pack drops. To leave the list, reply and say so.</p><p>Gafar</p>`,
+      },
+      // Signing up twice in a day still sends one email.
+      { idempotencyKey: `discount/${code}` }
+    );
+    if (error) throw new Error(error.message);
+    return true;
+  } catch (error) {
+    console.error("Discount email error:", error);
+    return false;
+  }
 }

@@ -42,6 +42,8 @@ export async function POST(request: Request) {
           },
         },
       ],
+      // Newsletter codes are typed in on Stripe's page.
+      allow_promotion_codes: true,
       metadata: { pack: pack.slug },
       success_url: `${origin}/shop/thanks?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: page,
