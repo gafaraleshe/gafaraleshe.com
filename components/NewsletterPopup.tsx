@@ -2,9 +2,9 @@
 
 /*
  * The newsletter offer. It opens once per visitor, after a few seconds and
- * at a pause, so it never cuts in on someone browsing. Closing it keeps it away for a month; signing up
- * retires it for good (lib/newsletter.ts). The code goes by email, so the
- * address has to be real.
+ * at a pause, so it never cuts in on someone browsing. Closing it keeps it
+ * away for a month; signing up retires it for good (lib/newsletter.ts). The
+ * code goes by email, so the address has to be real.
  */
 
 import { usePathname } from "next/navigation";
