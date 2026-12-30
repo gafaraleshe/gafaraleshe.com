@@ -1,8 +1,8 @@
 "use client";
 
 /*
- * The newsletter offer. It opens once per visitor, after a few seconds or
- * partway down a page. Closing it keeps it away for a month; signing up
+ * The newsletter offer. It opens once per visitor, after a few seconds and
+ * at a pause, so it never cuts in on someone browsing. Closing it keeps it away for a month; signing up
  * retires it for good (lib/newsletter.ts). The code goes by email, so the
  * address has to be real.
  */
@@ -13,8 +13,7 @@ import { X } from "lucide-react";
 import { shouldPrompt, snooze, subscribe } from "@/lib/newsletter";
 
 const DELAY_MS = 8000;
-const SCROLL_SHARE = 0.45;
-/** How long someone must have stopped clicking or typing. */
+/** How long someone must have stopped scrolling, tapping or typing. */
 const PAUSE_MS = 5000;
 
 /** Never interrupt someone collecting an order or signing in. */
@@ -33,10 +32,8 @@ export function NewsletterPopup() {
 
   useEffect(() => {
     if (quiet || !shouldPrompt()) return;
-    let timer = 0;
-    let lastInput = -PAUSE_MS;
+    let lastInput = 0;
     const show = () => {
-      window.clearTimeout(timer);
       const wait = lastInput + PAUSE_MS - performance.now();
       if (wait > 0) {
         timer = window.setTimeout(show, wait);
@@ -48,22 +45,17 @@ export function NewsletterPopup() {
       const typing = document.activeElement?.matches("input, textarea");
       if (shouldPrompt() && !typing) dialog.current?.showModal();
     };
+    let timer = window.setTimeout(show, DELAY_MS);
     const onInput = () => {
       lastInput = performance.now();
     };
-    timer = window.setTimeout(show, DELAY_MS);
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max > SCROLL_SHARE) show();
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("pointerdown", onInput);
-    window.addEventListener("keydown", onInput);
+    const inputs = ["pointerdown", "keydown", "scroll"] as const;
+    inputs.forEach(type =>
+      window.addEventListener(type, onInput, { passive: true })
+    );
     function stop() {
       window.clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("pointerdown", onInput);
-      window.removeEventListener("keydown", onInput);
+      inputs.forEach(type => window.removeEventListener(type, onInput));
     }
     return stop;
   }, [quiet]);
