@@ -34,10 +34,6 @@ export async function POST(request: Request) {
         limit: 1,
       });
       promotion = found.data[0]?.id;
-      if (!promotion) {
-        const back = new URLSearchParams({ checkout: "code", code });
-        return NextResponse.redirect(`${page}?${back}`, 303);
-      }
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -69,7 +65,7 @@ export async function POST(request: Request) {
           },
         },
       ],
-      // Without a code from our page, Stripe's page still offers a box for one.
+      // Without a working code from the link, Stripe's page has a box for one.
       ...(promotion
         ? { discounts: [{ promotion_code: promotion }] }
         : { allow_promotion_codes: true }),
