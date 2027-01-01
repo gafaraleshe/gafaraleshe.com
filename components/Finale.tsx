@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * The close of the shop: one sentence that lights up word by word, then seven
+ * The close of the shop: six seven, one sentence that lights up word by word, then seven
  * panes of glass rising behind the price.
  */
 
@@ -9,13 +9,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Fragment, useEffect, useRef } from "react";
 import { BuyDeepglass } from "@/components/BuyDeepglass";
+import { SixSeven } from "@/components/SixSeven";
 import { deepglass, pane } from "@/lib/shop";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const { shades, price } = deepglass;
 const PROMISE =
-  "Six designs. Seven shades. Sized for your MacBook and your iPhone. Pay once, download straight away, keep them for good.";
+  "Sized for your MacBook and your iPhone. Pay once, download straight away, keep them for good.";
 
 export function Finale() {
   const root = useRef<HTMLDivElement>(null);
@@ -53,8 +54,9 @@ export function Finale() {
   }, []);
 
   return (
-    <div ref={root}>
-      <p className="promise mx-auto max-w-[76rem] px-5 py-[22svh] text-[clamp(2.6rem,7.6vw,7rem)] font-medium leading-[1.02] tracking-[-0.05em] text-white sm:px-8">
+    <div ref={root} className="mt-24 bg-black sm:mt-36">
+      <SixSeven />
+      <p className="promise mx-auto max-w-[76rem] px-5 pb-[12svh] pt-[10svh] text-[clamp(2.6rem,7.6vw,7rem)] font-medium leading-[1.02] tracking-[-0.05em] text-[#fff] sm:px-8">
         {PROMISE.split(" ").map((word, i) => (
           <Fragment key={i}>
             <span className="word">{word}</span>{" "}
