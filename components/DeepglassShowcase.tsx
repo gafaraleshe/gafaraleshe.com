@@ -1,70 +1,73 @@
 "use client";
 
 /*
- * The top of the shop. Every design is the same picture in every shade, so
- * the seven panes line up into one sheet of glass; choosing a shade slides
- * its pane open. Below, a MacBook and an iPhone wear whichever wallpaper is
- * picked from the sheet of all of them.
+ * The shop's show: the story of the seven shades, the wall of every
+ * wallpaper, then a MacBook and an iPhone that wear whichever one is picked.
  */
 
-import { useRef, useState } from "react";
-import { BuyDeepglass } from "@/components/BuyDeepglass";
-import { CheckoutFailed } from "@/components/CheckoutFailed";
-import { deepglass, pane, preview, wallpaperCount } from "@/lib/shop";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
+import { BuyBar } from "@/components/BuyBar";
+import { DeepglassStory } from "@/components/DeepglassStory";
+import { WallpaperWall } from "@/components/WallpaperWall";
+import { deepglass, preview, wallpaperCount } from "@/lib/shop";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const { shades, designs } = deepglass;
-/** How much of the glass an open pane takes, in percent. */
-const OPEN = 58;
-
-/** Each pane's left edge and width, in percent. */
-function layout(open: number | null) {
-  let left = 0;
-  return shades.map((_, i) => {
-    const width =
-      open === null
-        ? 100 / shades.length
-        : i === open
-          ? OPEN
-          : (100 - OPEN) / (shades.length - 1);
-    const edges = { left, width };
-    left += width;
-    return edges;
-  });
-}
 
 export function DeepglassShowcase() {
-  const [open, setOpen] = useState<number | null>(null);
   const [shade, setShade] = useState(0);
   const [design, setDesign] = useState(1);
 
-  function choosePane(i: number) {
-    setOpen(open === i ? null : i);
-    setShade(i);
-  }
+  const tryOn = useRef<HTMLElement>(null);
+
+  // The devices grow into place as they scroll in.
+  useEffect(() => {
+    const media = gsap.matchMedia(tryOn);
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".try-devices", {
+        scale: 0.6,
+        yPercent: 30,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: tryOn.current,
+          start: "top bottom",
+          end: "top 15%",
+          scrub: 0.6,
+        },
+      });
+    });
+    return () => media.revert();
+  }, []);
 
   function chooseTile(s: number, d: number) {
     setShade(s);
     setDesign(d);
-    // Keep an opened pane in step with the devices.
-    if (open !== null) setOpen(s);
   }
 
   return (
     <>
-      <Glass open={open} onChoose={choosePane} />
+      <BuyBar />
+      <DeepglassStory onShade={setShade} />
+      <WallpaperWall />
       <section
+        ref={tryOn}
         aria-labelledby="try"
-        className="mx-auto mt-16 grid max-w-[76rem] items-center gap-x-14 gap-y-10 px-5 sm:mt-24 sm:px-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
+        className="mx-auto mt-24 grid max-w-[76rem] items-center gap-x-14 gap-y-10 px-5 sm:mt-40 sm:px-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
       >
-        <Devices shade={shades[shade]} design={designs[design]} />
+        <div className="try-devices">
+          <Devices shade={shades[shade]} design={designs[design]} />
+        </div>
         <div>
           <h2
             id="try"
-            className="text-[28px] font-medium leading-tight tracking-[-0.03em] text-white sm:text-[34px]"
+            className="text-[clamp(2.5rem,5vw,4.25rem)] font-medium leading-none tracking-[-0.045em] text-white"
           >
             Try them on
           </h2>
-          <p className="mt-2 text-[16px] leading-relaxed text-white/70">
+          <p className="mt-4 text-[17px] leading-relaxed text-white/70">
             Pick any of the {wallpaperCount}. Each one comes in both sizes, so
             your MacBook and iPhone match.
           </p>
@@ -75,91 +78,6 @@ export function DeepglassShowcase() {
         </div>
       </section>
     </>
-  );
-}
-
-function Glass({
-  open,
-  onChoose,
-}: {
-  open: number | null;
-  onChoose: (shade: number) => void;
-}) {
-  const panes = layout(open);
-  const slide =
-    "duration-700 ease-[cubic-bezier(.22,.8,.2,1)] motion-reduce:transition-none";
-  return (
-    <section
-      aria-labelledby="deepglass"
-      className="relative h-[calc(100svh-120px)] max-h-[820px] min-h-[560px] overflow-hidden bg-black"
-    >
-      {panes.map(({ left, width }, i) => (
-        <img
-          key={shades[i]}
-          src={pane(shades[i])}
-          alt=""
-          style={{ clipPath: `inset(0 ${100 - left - width}% 0 ${left}%)` }}
-          className={`absolute inset-0 h-full w-full object-cover transition-[clip-path] ${slide}`}
-        />
-      ))}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-black via-black/60 to-transparent"
-      />
-      <div role="group" aria-label="Shades">
-        {panes.map(({ left, width }, i) => (
-          <button
-            key={shades[i]}
-            type="button"
-            aria-pressed={open === i}
-            aria-label={shades[i]}
-            onClick={() => onChoose(i)}
-            style={{ left: `${left}%`, width: `${width}%` }}
-            className={`group absolute inset-y-0 flex items-end justify-center pb-4 outline-none transition-[left,width] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#fff] ${slide}`}
-          >
-            <span
-              className={`text-[11.5px] transition-opacity sm:text-[15px] ${
-                open === i
-                  ? "text-[#fff]"
-                  : open === null
-                    ? "text-[#fff]/80 group-hover:text-[#fff]"
-                    : "text-[#fff]/70 opacity-0 group-hover:text-[#fff] sm:opacity-100"
-              }`}
-            >
-              {shades[i]}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      <div className="pointer-events-none absolute inset-x-0 bottom-14 mx-auto max-w-[76rem] px-5 sm:bottom-16 sm:px-8">
-        <h1
-          id="deepglass"
-          className="-ml-[0.05em] text-[clamp(4rem,14.5vw,11.5rem)] font-medium leading-[0.95] tracking-[-0.065em] text-[#fff]"
-        >
-          {deepglass.name}
-        </h1>
-        <div className="mt-4 flex flex-col gap-5 sm:mt-6 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-[25rem] text-[16px] leading-relaxed text-[#fff]/85 sm:text-[18px]">
-            Light moving behind ribbed glass. {wallpaperCount} wallpapers for
-            your MacBook and iPhone.
-          </p>
-          <div className="pointer-events-auto shrink-0 sm:text-center">
-            <BuyDeepglass />
-            <CheckoutFailed />
-            <p className="mt-2.5 text-center text-[13px] text-[#fff]/75">
-              All sales are final.{" "}
-              <a
-                href="#terms"
-                className="underline underline-offset-2 hover:text-[#fff]"
-              >
-                Read the terms
-              </a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 

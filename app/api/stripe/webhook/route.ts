@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import type Stripe from "stripe";
 import { EMAIL } from "@/lib/cv";
+import { emailHtml } from "@/lib/email";
+import { wallpaperCount } from "@/lib/shop";
 import { downloadPath, getStripe, orderStatus } from "@/lib/stripe";
 
 /** Stripe calls this once a payment lands; it emails the buyer their link. */
@@ -48,7 +50,24 @@ export async function POST(request: Request) {
       replyTo: EMAIL,
       subject: `Your download: ${pack.name}`,
       text: `Thanks for buying ${pack.name}.\n\nDownload it here:\n${link}\n\nKeep this email, the link works again if you need it. Your receipt comes separately from Link, Stripe's checkout.\n\nAny trouble, just reply.\n\nGafar`,
-      html: `<p>Thanks for buying ${pack.name}.</p><p><a href="${link}">Download your wallpapers</a></p><p>Keep this email, the link works again if you need it. Your receipt comes separately from Link, Stripe's checkout.</p><p>Any trouble, just reply.</p><p>Gafar</p>`,
+      html: emailHtml({
+        preview: `All ${wallpaperCount} wallpapers are ready to download.`,
+        title: `${pack.name} is yours`,
+        intro: `Thanks for buying. All ${wallpaperCount} wallpapers are here, in ${pack.shades.length} shades, sized for your MacBook and iPhone.`,
+        button: { label: "Download your wallpapers", href: link },
+        sections: [
+          {
+            heading: "On your MacBook",
+            text: "Open the zip and choose a shade. Then go to System Settings, Wallpaper, Add Photo and pick a file from its MacBook folder.",
+          },
+          {
+            heading: "On your iPhone",
+            text: "Save a picture from the iPhone folder to Photos. Open it, tap Share, then Use as Wallpaper.",
+          },
+        ],
+        footer:
+          "Keep this email, the link works again if you need it. Your receipt comes separately from Link, Stripe's checkout.<br><br>Any trouble, just reply.<br>Gafar",
+      }),
     },
     // Stripe can deliver an event twice; the buyer still gets one email.
     { idempotencyKey: `download/${session.id}` }
