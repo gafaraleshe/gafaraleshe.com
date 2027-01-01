@@ -108,7 +108,7 @@ async function sendDiscount(resend: Resend, email: string) {
           preview: `Use ${code} at checkout.`,
           title: `${PERCENT_OFF}% off Deepglass`,
           intro:
-            "Thanks for joining the list. Here's your code, it works once. The button below fills it in for you.",
+            "Thanks for joining the list. Here's your code, it works once. The button below adds it at checkout.",
           code,
           button: { label: `Use my ${PERCENT_OFF}% off`, href: shop },
           footer:
