@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { EMAIL } from "@/lib/cv";
 import { discountCode, PERCENT_OFF } from "@/lib/discount";
+import { emailHtml } from "@/lib/email";
 import { getStripe } from "@/lib/stripe";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -103,7 +104,16 @@ async function sendDiscount(resend: Resend, email: string) {
         replyTo: EMAIL,
         subject: `Your ${PERCENT_OFF}% off code`,
         text: `Thanks for joining the list.\n\nYour code for ${PERCENT_OFF}% off one wallpaper pack: ${code}\n\nEnter it at checkout: ${shop}\n\nI'll email you when a new pack drops. To leave the list, reply and say so.\n\nGafar`,
-        html: `<p>Thanks for joining the list.</p><p>Your code for ${PERCENT_OFF}% off one wallpaper pack:</p><p style="font-size:22px"><strong>${code}</strong></p><p>Enter it at checkout in <a href="${shop}">the shop</a>.</p><p>I'll email you when a new pack drops. To leave the list, reply and say so.</p><p>Gafar</p>`,
+        html: emailHtml({
+          preview: `Use ${code} at checkout.`,
+          title: `${PERCENT_OFF}% off Deepglass`,
+          intro:
+            "Thanks for joining the list. Here's your code. Enter it at checkout, it works once.",
+          code,
+          button: { label: "See the shades", href: shop },
+          footer:
+            "I'll email you when new wallpapers drop. To leave the list, reply and say so.<br><br>Gafar",
+        }),
       },
       // Signing up twice in a day still sends one email.
       { idempotencyKey: `discount/${code}` }
