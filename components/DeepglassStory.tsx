@@ -372,7 +372,7 @@ export function DeepglassStory({
             <p
               key={shade}
               style={{
-                fontSize: `min(${Math.round(188 / shade.length)}vw, 62svh)`,
+                fontSize: `min(${Math.round(160 / shade.length)}vw, 62svh)`,
               }}
               className="story-name pointer-events-none invisible absolute inset-x-0 bottom-[calc(100vh-100svh+4svh)] px-4 font-medium leading-[0.95] tracking-[-0.07em] text-[#fff] sm:px-6"
             >
@@ -385,7 +385,7 @@ export function DeepglassStory({
         <div
           ref={laptop}
           aria-hidden
-          className="@container pointer-events-none absolute inset-0 m-auto aspect-[3456/2234] w-[min(84vw,80svh,60rem)] portrait:bottom-[16svh] landscape:top-[14svh] opacity-0 motion-reduce:hidden"
+          className="@container pointer-events-none absolute inset-0 m-auto aspect-[3456/2234] w-[min(84vw,52svh)] landscape:w-[min(84vw,80svh,60rem)] portrait:bottom-[6svh] landscape:top-[14svh] opacity-0 motion-reduce:hidden"
         >
           <div className="absolute -inset-[1.5cqw] rounded-[2.5cqw] border-[1.55cqw] border-[#050505] ring-1 ring-[#fff]/25" />
           <div className="absolute inset-x-0 top-0 flex h-[2.8cqw] items-center justify-between px-[1.6cqw] text-[1.3cqw] text-[#fff]">
@@ -404,7 +404,7 @@ export function DeepglassStory({
         {/* The iPhone, over the MacBook's corner. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 m-auto aspect-[3456/2234] w-[min(84vw,80svh,60rem)] portrait:bottom-[16svh] landscape:top-[14svh] motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 m-auto aspect-[3456/2234] w-[min(84vw,52svh)] landscape:w-[min(84vw,80svh,60rem)] portrait:bottom-[6svh] landscape:top-[14svh] motion-reduce:hidden"
         >
           <div className="story-phone @container invisible absolute -right-[2%] top-[34%] w-[50%] landscape:top-auto landscape:-bottom-[16%] rounded-[14%/6.6%] bg-[#050505] p-[1%] shadow-[0_20px_60px_rgba(0,0,0,.7)] ring-1 ring-[#fff]/40 landscape:-right-[7%] landscape:w-[22%]">
             <div className="relative aspect-[1320/2868] overflow-hidden rounded-[13%/6%]">
@@ -432,7 +432,7 @@ export function DeepglassStory({
             </div>
           </div>
         </div>
-        <p className="story-line invisible absolute inset-x-0 top-[10svh] mx-auto max-w-[18ch] text-center text-[clamp(2.3rem,5.4vw,5rem)] portrait:px-12 font-medium leading-[1.02] tracking-[-0.045em] text-[#fff] motion-reduce:hidden">
+        <p className="story-line invisible absolute inset-x-0 top-[10svh] mx-auto max-w-[18ch] text-balance text-center text-[clamp(2.3rem,5.4vw,5rem)] portrait:px-12 landscape:text-[min(5.4vw,8.5svh,5rem)] font-medium leading-[1.02] tracking-[-0.045em] text-[#fff] motion-reduce:hidden">
           Your MacBook and iPhone, in the same light
         </p>
 

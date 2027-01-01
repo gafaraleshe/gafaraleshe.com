@@ -81,19 +81,19 @@ export function SixSeven() {
       onClick={goWild}
       data-quiet
       aria-label="Six designs, seven shades"
-      className="flex h-[92svh] w-full items-center justify-center gap-[3vw] overflow-hidden bg-black outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#fff]"
+      className="flex h-[92svh] w-full items-center justify-center gap-[3vw] overflow-hidden bg-black pt-14 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#fff]"
     >
       {SIDES.map(({ number, label, glass }, i) => (
         <span key={label} aria-hidden className={`side-${i} block`}>
           <span className="hand flex flex-col items-center">
             <span
               style={{ backgroundPosition: glass }}
-              className="bg-[url(/wallpapers/deepglass/panes.webp)] bg-[length:auto_125%] bg-clip-text bg-no-repeat px-[0.05em] text-[min(74vw,60svh)] font-bold leading-[0.86] tracking-[-0.06em] text-transparent landscape:text-[min(40vw,54svh)]"
+              className="bg-[url(/wallpapers/deepglass/panes.webp)] bg-[length:auto_125%] bg-clip-text bg-no-repeat px-[0.05em] text-[min(62vw,60svh)] font-bold leading-[0.86] tracking-[-0.06em] text-transparent landscape:text-[min(40vw,46svh)]"
             >
               {number}
             </span>
             <span
-              className={`-mt-[0.1em] text-[min(27vw,17svh)] leading-none ${i ? "" : "-scale-x-100"}`}
+              className={`-mt-[0.1em] text-[min(25vw,15svh)] leading-none ${i ? "" : "-scale-x-100"}`}
             >
               🫴
             </span>
