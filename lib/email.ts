@@ -1,6 +1,6 @@
 /*
- * The look of the shop's emails: the seven shades of Deepglass fading into a
- * black page. Mail apps ignore stylesheets and modern layout, hence the
+ * The look of the shop's emails: the GA logo on the seven shades of
+ * Deepglass, fading into a black page. Mail apps ignore stylesheets and modern layout, hence the
  * tables and inline styles.
  */
 
@@ -45,7 +45,7 @@ export function emailHtml({
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000" style="background:#000000;">
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
-<tr><td><img src="${SITE}/wallpapers/deepglass/email.jpg" width="600" alt="" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td><img src="${SITE}/brand/email-header.jpg" width="600" alt="Gafar Aleshe" style="display:block;width:100%;height:auto;border:0;"></td></tr>
 ${row(title, "color:#ffffff;font-size:36px;line-height:42px;font-weight:500;letter-spacing:-1.5px;")}
 ${row(intro, "padding-top:16px;color:#c9c9c9;font-size:17px;line-height:27px;")}
 ${code ? row(code, "padding-top:26px;color:#ffffff;font-size:27px;line-height:34px;font-weight:600;letter-spacing:1px;") : ""}
