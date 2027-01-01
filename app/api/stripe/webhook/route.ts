@@ -49,7 +49,7 @@ export async function POST(request: Request) {
       to: [to],
       replyTo: EMAIL,
       subject: `Your download: ${pack.name}`,
-      text: `Thanks for buying ${pack.name}.\n\nDownload it here:\n${link}\n\nKeep this email, the link works again if you need it. Your receipt comes separately from Link, Stripe's checkout.\n\nAny trouble, just reply.\n\nGafar`,
+      text: `Thanks for buying ${pack.name}.\n\nDownload it here:\n${link}\n\nKeep this email, the link works again if you need it. Your receipt comes separately from Link, Stripe's checkout.\n\nAny trouble, just reply.\n\nGafar Aleshe`,
       html: emailHtml({
         preview: `All ${wallpaperCount} wallpapers are ready to download.`,
         title: `${pack.name} is yours`,
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
           },
         ],
         footer:
-          "Keep this email, the link works again if you need it. Your receipt comes separately from Link, Stripe's checkout.<br><br>Any trouble, just reply.<br>Gafar",
+          "Keep this email, the link works again if you need it. Your receipt comes separately from Link, Stripe's checkout.<br><br>Any trouble, just reply.<br>Gafar Aleshe",
       }),
     },
     // Stripe can deliver an event twice; the buyer still gets one email.

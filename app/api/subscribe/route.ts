@@ -103,7 +103,7 @@ async function sendDiscount(resend: Resend, email: string) {
         to: [email],
         replyTo: EMAIL,
         subject: `Your ${PERCENT_OFF}% off code`,
-        text: `Thanks for joining the list.\n\nYour code for ${PERCENT_OFF}% off one wallpaper pack: ${code}\n\nUse it here: ${shop}\n\nI'll email you when a new pack drops. To leave the list, reply and say so.\n\nGafar`,
+        text: `Thanks for joining the list.\n\nYour code for ${PERCENT_OFF}% off one wallpaper pack: ${code}\n\nUse it here: ${shop}\n\nI'll email you when a new pack drops. To leave the list, reply and say so.\n\nGafar Aleshe`,
         html: emailHtml({
           preview: `Use ${code} at checkout.`,
           title: `${PERCENT_OFF}% off Deepglass`,
@@ -112,7 +112,7 @@ async function sendDiscount(resend: Resend, email: string) {
           code,
           button: { label: `Use my ${PERCENT_OFF}% off`, href: shop },
           footer:
-            "I'll email you when new wallpapers drop. To leave the list, reply and say so.<br><br>Gafar",
+            "I'll email you when new wallpapers drop. To leave the list, reply and say so.<br><br>Gafar Aleshe",
         }),
       },
       // Signing up twice in a day still sends one email.

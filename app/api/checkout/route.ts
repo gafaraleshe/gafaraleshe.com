@@ -3,6 +3,9 @@ import { packIsUploaded } from "@/lib/pack-file";
 import { deepglass, findPack, shopIsOpen, wallpaperCount } from "@/lib/shop";
 import { getStripe } from "@/lib/stripe";
 
+/** Stripe fetches the logo itself, so it needs the public address. */
+const SITE = "https://www.gafaraleshe.com";
+
 /** The Buy buttons post here and are sent on to Stripe's checkout. */
 export async function POST(request: Request) {
   const page = `${new URL(request.url).origin}/shop`;
@@ -41,7 +44,15 @@ export async function POST(request: Request) {
       mode: "payment",
       // Stripe is the merchant of record: it handles VAT, receipts and disputes.
       managed_payments: { enabled: true },
-      branding_settings: { display_name: "Gafar Aleshe" },
+      // The Stripe account has another brand's logo, so ours is set here.
+      branding_settings: {
+        display_name: "Gafar Aleshe",
+        logo: { type: "url", url: `${SITE}/brand/ga-logo.png` },
+        icon: { type: "url", url: `${SITE}/brand/ga-icon.png` },
+        background_color: "#000000",
+        button_color: "#000000",
+        border_style: "pill",
+      },
       line_items: [
         {
           quantity: 1,
