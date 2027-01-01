@@ -30,7 +30,6 @@ import {
   experience,
   projects,
   skills,
-  summary,
 } from "@/lib/cv";
 
 // Wrap whole words only; the default hyphenator splits "TypeScript".
@@ -67,7 +66,6 @@ const s = StyleSheet.create({
   },
   link: { color: INK, textDecoration: "none" },
   sep: { color: FAINT },
-  summary: { marginTop: 10, color: "#333333" },
 
   section: { marginTop: 13 },
   label: {
@@ -97,7 +95,7 @@ const s = StyleSheet.create({
   bulletText: { flex: 1 },
 
   skillRow: { flexDirection: "row", marginBottom: 2 },
-  skillCat: { width: 92, fontFamily: "Helvetica-Bold" },
+  skillCat: { width: 128, fontFamily: "Helvetica-Bold" },
   skillList: { flex: 1, color: "#333333" },
 
   line: { marginBottom: 2 },
@@ -178,19 +176,33 @@ export function CvDocument() {
         {/* ── Header ── */}
         <Text style={s.name}>{NAME}</Text>
         <Text style={s.role}>
-          {TITLE} · Computer Science Student · {LOCATION}
+          {TITLE} · {LOCATION}
         </Text>
         <View style={s.contact}>
           {contact.map((c, i) => (
             <Text key={c.href}>
-              {i > 0 && <Text style={s.sep}>{"\u00a0\u00a0|\u00a0\u00a0"}</Text>}
+              {i > 0 && (
+                <Text style={s.sep}>{"\u00a0\u00a0|\u00a0\u00a0"}</Text>
+              )}
               <Link src={c.href} style={s.link}>
                 {c.label}
               </Link>
             </Text>
           ))}
         </View>
-        <Text style={s.summary}>{summary}</Text>
+
+        {/* ── Education ── */}
+        <Section title="Education">
+          {education.map(item => (
+            <View key={item.name} style={s.line} wrap={false}>
+              <Text>
+                <Text style={s.bold}>{item.name}</Text>
+                <Text style={s.muted}> — {item.detail}</Text>
+              </Text>
+              {item.notes && <Bullets items={item.notes} />}
+            </View>
+          ))}
+        </Section>
 
         {/* ── Skills ── */}
         <Section title="Technical skills">
@@ -208,16 +220,20 @@ export function CvDocument() {
             <View key={exp.company} style={s.entry}>
               <View style={s.entryHead} wrap={false}>
                 <Text style={s.entryTitle}>
-                  {exp.role} ·{" "}
-                  <Link src={exp.companyHref} style={s.link}>
-                    {exp.company}
-                  </Link>
+                  {exp.companyHref ? (
+                    <Link src={exp.companyHref} style={s.link}>
+                      {exp.company}
+                    </Link>
+                  ) : (
+                    exp.company
+                  )}{" "}
+                  · {exp.role}
                 </Text>
                 <Text style={s.entryMeta}>
-                  {exp.location} | {longDate(exp.start)} – {longDate(exp.end)}
+                  {longDate(exp.start)} – {longDate(exp.end)}
                 </Text>
               </View>
-              <Bullets items={exp.bullets} />
+              {exp.bullets && <Bullets items={exp.bullets} />}
             </View>
           ))}
         </Section>
@@ -254,21 +270,6 @@ export function CvDocument() {
               </View>
               <Text style={s.entrySub}>{project.stack.join(" · ")}</Text>
               <Bullets items={project.bullets} />
-            </View>
-          ))}
-        </Section>
-
-        {/* ── Education ── */}
-        <Section title="Education">
-          {education.map(item => (
-            <View key={item.name} style={s.line} wrap={false}>
-              <Text>
-                <Text style={s.bold}>{item.name}</Text>
-                <Text style={s.muted}> — {item.detail}</Text>
-              </Text>
-              {item.note && (
-                <Text style={s.entrySub}>Relevant modules: {item.note}</Text>
-              )}
             </View>
           ))}
         </Section>
