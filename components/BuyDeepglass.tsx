@@ -1,3 +1,4 @@
+import { PromoCode } from "@/components/PromoCode";
 import { deepglass } from "@/lib/shop";
 
 export function BuyDeepglass({
@@ -21,6 +22,7 @@ export function BuyDeepglass({
           ? `Buy for ${deepglass.price}`
           : `Buy all ${deepglass.shades.length} shades for ${deepglass.price}`}
       </button>
+      <PromoCode hidden={compact} />
     </form>
   );
 }

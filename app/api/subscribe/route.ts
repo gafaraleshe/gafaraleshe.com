@@ -96,21 +96,21 @@ async function sendDiscount(resend: Resend, email: string) {
   if (!stripe || !secret) return false;
   try {
     const code = await discountCode(stripe, email, secret);
-    const shop = "https://www.gafaraleshe.com/shop";
+    const shop = `https://www.gafaraleshe.com/shop?code=${code}`;
     const { error } = await resend.emails.send(
       {
         from: `Gafar Aleshe <${EMAIL}>`,
         to: [email],
         replyTo: EMAIL,
         subject: `Your ${PERCENT_OFF}% off code`,
-        text: `Thanks for joining the list.\n\nYour code for ${PERCENT_OFF}% off one wallpaper pack: ${code}\n\nEnter it at checkout: ${shop}\n\nI'll email you when a new pack drops. To leave the list, reply and say so.\n\nGafar`,
+        text: `Thanks for joining the list.\n\nYour code for ${PERCENT_OFF}% off one wallpaper pack: ${code}\n\nUse it here: ${shop}\n\nI'll email you when a new pack drops. To leave the list, reply and say so.\n\nGafar`,
         html: emailHtml({
           preview: `Use ${code} at checkout.`,
           title: `${PERCENT_OFF}% off Deepglass`,
           intro:
-            "Thanks for joining the list. Here's your code. Enter it at checkout, it works once.",
+            "Thanks for joining the list. Here's your code, it works once. The button below fills it in for you.",
           code,
-          button: { label: "See the shades", href: shop },
+          button: { label: `Use my ${PERCENT_OFF}% off`, href: shop },
           footer:
             "I'll email you when new wallpapers drop. To leave the list, reply and say so.<br><br>Gafar",
         }),
