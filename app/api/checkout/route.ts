@@ -13,10 +13,28 @@ export async function POST(request: Request) {
     return NextResponse.redirect(page, 303);
   }
 
+  const code = String(form?.get("code") ?? "")
+    .trim()
+    .toUpperCase();
+
   try {
     // Nobody pays for a file that hasn't been uploaded.
     if (!(await packIsUploaded(pack))) {
       throw new Error("The pack's zip is missing");
+    }
+
+    let promotion: string | undefined;
+    if (code) {
+      const found = await stripe.promotionCodes.list({
+        code,
+        active: true,
+        limit: 1,
+      });
+      promotion = found.data[0]?.id;
+      if (!promotion) {
+        const back = new URLSearchParams({ checkout: "code", code });
+        return NextResponse.redirect(`${page}?${back}`, 303);
+      }
     }
 
     const session = await stripe.checkout.sessions.create({
@@ -40,8 +58,10 @@ export async function POST(request: Request) {
           },
         },
       ],
-      // Newsletter codes are typed in on Stripe's page.
-      allow_promotion_codes: true,
+      // Without a code from our page, Stripe's page still offers a box for one.
+      ...(promotion
+        ? { discounts: [{ promotion_code: promotion }] }
+        : { allow_promotion_codes: true }),
       metadata: { pack: pack.slug },
       success_url: `${page}/thanks?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: page,

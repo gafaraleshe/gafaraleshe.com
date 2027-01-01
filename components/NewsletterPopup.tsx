@@ -24,7 +24,8 @@ const midStory = () =>
   window.scrollY > 0 &&
   [...document.querySelectorAll("[data-quiet]")].some(section => {
     const { top, bottom } = section.getBoundingClientRect();
-    return top < window.innerHeight && bottom > 0;
+    const middle = window.innerHeight / 2;
+    return top < middle && bottom > middle;
   });
 
 export function NewsletterPopup() {
