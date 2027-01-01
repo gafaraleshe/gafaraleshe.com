@@ -45,8 +45,8 @@ export type GlassState = {
   x: number;
   y: number;
   glow: number;
-  /** How far the page has scrolled the glass away, 0 to 1. */
-  scroll: number;
+  /** How far the light spreads down the glass, 0 to 1. */
+  spread: number;
 };
 
 const VERTEX = `attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }`;
@@ -54,7 +54,7 @@ const VERTEX = `attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }
 const FRAGMENT = `
 precision highp float;
 uniform vec2 size;
-uniform float time, glow, scroll;
+uniform float time, glow, spread;
 uniform vec2 pointer;
 uniform float edges[7], lit[7];
 uniform vec3 dark[7], bright[7];
@@ -76,9 +76,9 @@ float light(vec2 p) {
   float aspect = size.x / size.y;
   float cloud = noise(p * vec2(1.5, 2.1) + vec2(time * .16, -time * .24))
               + .5 * noise(p * vec2(3.1, 3.7) - vec2(time * .22, time * .15));
-  float fall = smoothstep(.26, 1.02, p.y + scroll * .5 + .10 * sin(p.x * 2.3 + time * .35));
+  float fall = smoothstep(.26, 1.02, p.y + .10 * sin(p.x * 2.3 + time * .35));
   float beam = p.x / aspect * .5 + p.y - .55 - .55 * sin(time * .23);
-  float v = .66 - .74 * fall + .95 * (cloud - .75) + .24 * exp(-beam * beam * 16.);
+  float v = .66 - .74 * fall * (1. - .6 * spread) + .95 * (cloud - .75) + .24 * exp(-beam * beam * 16.);
   vec2 d = (p - vec2(pointer.x * aspect, pointer.y)) * vec2(1., .8);
   return v + glow * .70 * exp(-dot(d, d) * 9.);
 }
@@ -154,7 +154,7 @@ export function createGlass(canvas: HTMLCanvasElement, shades: string[]) {
     size: at("size"),
     time: at("time"),
     glow: at("glow"),
-    scroll: at("scroll"),
+    spread: at("spread"),
     pointer: at("pointer"),
     edges: at("edges"),
     lit: at("lit"),
@@ -176,7 +176,7 @@ export function createGlass(canvas: HTMLCanvasElement, shades: string[]) {
       gl.uniform2f(uniforms.size, canvas.width, canvas.height);
       gl.uniform1f(uniforms.time, time);
       gl.uniform1f(uniforms.glow, state.glow);
-      gl.uniform1f(uniforms.scroll, state.scroll);
+      gl.uniform1f(uniforms.spread, state.spread);
       gl.uniform2f(uniforms.pointer, state.x, state.y);
       gl.uniform1fv(uniforms.edges, state.edges);
       gl.uniform1fv(uniforms.lit, state.lit);

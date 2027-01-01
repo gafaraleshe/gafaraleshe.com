@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { BuyDeepglass } from "@/components/BuyDeepglass";
 import { DeepglassShowcase } from "@/components/DeepglassShowcase";
+import { Finale } from "@/components/Finale";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { EMAIL } from "@/lib/cv";
@@ -30,15 +30,17 @@ const DETAILS = [
 
 export default function ShopPage() {
   return (
-    <div className="min-h-screen pb-14 pt-5 sm:pt-8">
-      <div className="px-4 sm:px-7">
+    <div className="relative min-h-screen pb-14">
+      {/* The nav lies on the glass. */}
+      <div className="absolute inset-x-0 top-0 z-10 px-4 pt-5 sm:px-7 sm:pt-8">
         <SiteNav
           cta={{ href: "/links", label: "Links" }}
-          className="max-w-[72.5rem]"
+          className="max-w-none"
         />
       </div>
       <main>
         <DeepglassShowcase />
+        <Finale />
 
         <div className="mx-auto max-w-[76rem] px-5 sm:px-8">
           <div className="mt-20 grid gap-x-14 gap-y-14 sm:mt-28 lg:grid-cols-2">
@@ -57,7 +59,6 @@ export default function ShopPage() {
                   </div>
                 ))}
               </dl>
-              <BuyDeepglass className="mt-8 sm:max-w-xs" />
             </section>
 
             <section

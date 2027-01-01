@@ -1,49 +1,73 @@
 "use client";
 
 /*
- * The top of the shop: the live glass, then a MacBook and an iPhone that wear
- * whichever wallpaper is picked from the sheet of all of them.
+ * The shop's show: the story of the seven shades, the wall of every
+ * wallpaper, then a MacBook and an iPhone that wear whichever one is picked.
  */
 
-import { useRef, useState } from "react";
-import { GlassHero } from "@/components/GlassHero";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
+import { BuyBar } from "@/components/BuyBar";
+import { DeepglassStory } from "@/components/DeepglassStory";
+import { WallpaperWall } from "@/components/WallpaperWall";
 import { deepglass, preview, wallpaperCount } from "@/lib/shop";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const { shades, designs } = deepglass;
 
 export function DeepglassShowcase() {
-  const [open, setOpen] = useState<number | null>(null);
   const [shade, setShade] = useState(0);
   const [design, setDesign] = useState(1);
 
-  function choosePane(i: number) {
-    setOpen(open === i ? null : i);
-    setShade(i);
-  }
+  const tryOn = useRef<HTMLElement>(null);
+
+  // The devices grow into place as they scroll in.
+  useEffect(() => {
+    const media = gsap.matchMedia(tryOn);
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".try-devices", {
+        scale: 0.6,
+        yPercent: 30,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: tryOn.current,
+          start: "top bottom",
+          end: "top 15%",
+          scrub: 0.6,
+        },
+      });
+    });
+    return () => media.revert();
+  }, []);
 
   function chooseTile(s: number, d: number) {
     setShade(s);
     setDesign(d);
-    // Keep an opened pane in step with the devices.
-    if (open !== null) setOpen(s);
   }
 
   return (
     <>
-      <GlassHero open={open} onChoose={choosePane} />
+      <BuyBar />
+      <DeepglassStory onShade={setShade} />
+      <WallpaperWall />
       <section
+        ref={tryOn}
         aria-labelledby="try"
-        className="mx-auto mt-16 grid max-w-[76rem] items-center gap-x-14 gap-y-10 px-5 sm:mt-24 sm:px-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
+        className="mx-auto mt-24 grid max-w-[76rem] items-center gap-x-14 gap-y-10 px-5 sm:mt-40 sm:px-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"
       >
-        <Devices shade={shades[shade]} design={designs[design]} />
+        <div className="try-devices">
+          <Devices shade={shades[shade]} design={designs[design]} />
+        </div>
         <div>
           <h2
             id="try"
-            className="text-[28px] font-medium leading-tight tracking-[-0.03em] text-white sm:text-[34px]"
+            className="text-[clamp(2.5rem,5vw,4.25rem)] font-medium leading-none tracking-[-0.045em] text-white"
           >
             Try them on
           </h2>
-          <p className="mt-2 text-[16px] leading-relaxed text-white/70">
+          <p className="mt-4 text-[17px] leading-relaxed text-white/70">
             Pick any of the {wallpaperCount}. Each one comes in both sizes, so
             your MacBook and iPhone match.
           </p>

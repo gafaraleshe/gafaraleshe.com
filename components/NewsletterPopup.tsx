@@ -19,6 +19,14 @@ const PAUSE_MS = 5000;
 /** Never interrupt someone collecting an order or signing in. */
 const QUIET = ["/shop/thanks", "/account", "/sign-in", "/sign-up"];
 
+/** Whether someone is partway through a section that scrolling plays. */
+const midStory = () =>
+  window.scrollY > 0 &&
+  [...document.querySelectorAll("[data-quiet]")].some(section => {
+    const { top, bottom } = section.getBoundingClientRect();
+    return top < window.innerHeight && bottom > 0;
+  });
+
 export function NewsletterPopup() {
   const pathname = usePathname();
   const quiet = QUIET.some(path => pathname.startsWith(path));
@@ -34,7 +42,9 @@ export function NewsletterPopup() {
     if (quiet || !shouldPrompt()) return;
     let lastInput = 0;
     const show = () => {
-      const wait = lastInput + PAUSE_MS - performance.now();
+      const wait = midStory()
+        ? PAUSE_MS
+        : lastInput + PAUSE_MS - performance.now();
       if (wait > 0) {
         timer = window.setTimeout(show, wait);
         return;
